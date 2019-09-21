@@ -12,7 +12,7 @@
 ## REST行情、交易API
 
 
-* [REST API简介]()
+* [REST API简介](https://github.com/bw-exchange/api_docs_cn/wiki/REST_introduction)
 * [签名认证(重要，请仔细阅读)]()
 * [请求说明(一定要看)]()
 * [API Reference]()

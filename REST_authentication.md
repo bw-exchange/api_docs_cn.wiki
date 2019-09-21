@@ -7,86 +7,72 @@
 
 基于安全考虑，除行情API 外的 API 请求都必须进行签名运算。一个合法的请求由以下几部分组成：
 
-* 方法请求地址 即访问服务器地址：https://www.bw.io/，比如https://www.bw.io/v1/order/orders。
+* 方法请求地址 即访问服务器地址：https://www.bw.io/，比如https://www.bw.io/v1/order/orders
 
-* API 访问密钥（AccessKeyId） 您申请的 APIKEY 中的AccessKey。
-
-* 签名方法（SignatureMethod） 用户计算签名的基于哈希的协议，此处使用 HmacSHA256。
-
-* 签名版本（SignatureVersion） 签名协议的版本，此处使用2。
+* API 访问密钥（AccessKey） 您申请的 APIKEY 中的AccessKey
 
 * 时间戳（Timestamp） 您发出请求的时间 (UTC 时区) (UTC 时区) (UTC 时区) 。在查询请求中包含此值有助于防止第三方截取您的请求。如：2017-05-11T16:22:06。再次强调是 (UTC 时区) 。
 
-* 必选和可选参数 每个方法都有一组用于定义 API 调用的必需参数和可选参数。可以在每个方法的说明中查看这些参数及其含义。 请一定注意：对于GET请求，每个方法自带的参数都需要进行签名运算； 对于POST请求，每个方法自带的参数不进行签名认证，即POST请求中需要进行签名运算的只有AccessKeyId、SignatureMethod、SignatureVersion、Timestamp四个参数，其它参数放在body中。
+
+* 请求参数拼接。参数拼串内容规则，有三种;
+  * 只有header参数的为空字符串""，
+  * body json格式的参数为body参数的json字符串格式，
+  * key-value以及get形式的参数,内容拼串为:**所有参数按key值首字母排序**后再按key1+value1+key2+value2...的形式拼串，
+
+如下表格
+
+  |规则|参数格式|参数例子|拼接结果|
+  |----|-------|------|--------------|
+  |1|参数为空|||
+  |2|json|{"marketId":"318","price":1529,"amount":13.313,"rangeType":0,"type":1}|{"marketId":"318","price":1529,"amount":13.313,"rangeType":0,"type":1}|
+  |3|key=value|marketId=318,entrustId=E658098948790XXX4336|entrustIdE658098948790XXX4336marketId318|
+
+
+* 加密算法（SignatureMethod） 用户加密参数所使用的方法，此处使用 md5,签名后将 Apiid、Timestamp、Sign放入到请求header中，注意首字母大写，后面全小写;
 
 * 签名 签名计算得出的值，用于确保签名有效和未被篡改。
 
 例：
 ```
-https://api.huobi.pro/v1/order/orders?
-AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx
-&SignatureMethod=HmacSHA256
-&SignatureVersion=2
-&Timestamp=2017-05-11T15%3A19%3A30
-&order-id=1234567890
-&Signature=calculated value
+https://bw.io/ /exchange/entrust/controller/website/EntrustController/getEntrustById
+ 参数规则：key=value
+ 参数内容：marketId=318,entrustId=E658098948790XXX4336
+ Apiid:7eESLc0xXXXXeESLXXX69J
+ Timestamp:1533179478000
+ SecretKey:87ceba599b6d39a39deb01cf71eacXXXXX12354XX
 ```
 ## 签名运算
+
+
 
 API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确保请求未被更改，我们会要求用户在每个请求中带上签名（行情 API 除外），来校验参数或参数值在传输途中是否发生了更改。
 
 ### 计算签名所需的步骤：
 
-1. 规范要计算签名的请求 因为使用 HMAC 进行签名计算时，使用不同内容计算得到的结果会完全不同。所以在进行签名计算前，请先对请求进行规范化处理。下面以查询某订单详情请求为例进行说明
-https://api.huobi.pro/v1/order/orders?
-AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx
-&SignatureMethod=HmacSHA256
-&SignatureVersion=2
-&Timestamp=2017-05-11T15:19:30
-&order-id=1234567890
-2. 请求方法（GET 或 POST），后面添加换行符\n。
-GET\n
-3. 添加小写的访问地址，后面添加换行符\n。
-api.huobi.pro\n
-访问方法的路径，后面添加换行符\n。
-/v1/order/orders\n
-按照ASCII码的顺序对参数名进行排序(使用 UTF-8 编码，且进行了 URI 编码，十六进制字符必须大写，如‘:’会被编码为'%3A'，空格被编码为'%20')。 例如，下面是请求参数的原始顺序，进行过编码后。
-AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx
-order-id=1234567890
-SignatureMethod=HmacSHA256
-SignatureVersion=2
-Timestamp=2017-05-11T15%3A19%3A30
-这些参数会被排序为：
+1. 规范要计算签名的请求 因为使用 md5 进行签名计算时，使用不同内容计算得到的结果会完全不同。所以在进行签名计算前，请先对请求进行规范化处理。下面以查询某订单详情请求为例进行说明
+https://bw.io//exchange/entrust/controller/website/EntrustController/getEntrustById
+```
+ 参数规则：key=value，
+ 参数内容：marketId=318,entrustId=E658098948790XXX4336
+```
+2. 依据拼接规则，拼接参数。
+    #### 参数拼接结果
+```
+entrustIdE658098948790XXX4336marketId318
+```
+3. 组合签名内容,进行md5 加密,signData=Apiid+Timestamp+参数拼接内容+ SecretKey
 
-AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx
-SignatureMethod=HmacSHA256
-SignatureVersion=2
-Timestamp=2017-05-11T15%3A19%3A30
-order-id=1234567890
+```
+Signature=md5(7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX)
+```
+4. 把Signature 放入header 中；请求的header 内容如下
 
-按照以上顺序，将各参数使用字符’&’连接。
-
-AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx&SignatureMethod=HmacSHA256&SignatureVersion=2&Timestamp=2017-05-11T15%3A19%3A30&order-id=1234567890
-组成最终的要进行签名计算的字符串如下：
-
-GET\n
-api.huobi.pro\n
-/v1/order/orders\n
-AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx&SignatureMethod=HmacSHA256&SignatureVersion=2&Timestamp=2017-05-11T15%3A19%3A30&order-id=1234567890
-计算签名，将以下两个参数传入加密哈希函数： 要进行签名计算的字符串
-
-GET\n
-api.huobi.pro\n
-/v1/order/orders\n
-AccessKeyId=e2xxxxxx-99xxxxxx-84xxxxxx-7xxxx&SignatureMethod=HmacSHA256&SignatureVersion=2&Timestamp=2017-05-11T15%3A19%3A30&order-id=1234567890
-进行签名的密钥（SecretKey）
-
-b0xxxxxx-c6xxxxxx-94xxxxxx-dxxxx
-得到签名计算结果并进行 Base64编码
-
-4F65x5A2bLyMWVQj3Aqp+B4w+ivaA7n5Oi2SuYtCJ9o=
-将上述值作为参数Signature的取值添加到 API 请求中。 将此参数添加到请求时，必须将该值进行 URI 编码。
+|参数名|value|
+|------|-----|
+|Apiid|7eESLc0xXXXXeESLXXX69J|
+|Timestamp|1533179478000|
+|Sign|md5(7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX)|
 
 最终，发送到服务器的 API 请求应该为：
 
-https://api.huobi.pro/v1/order/orders?AccessKeyId=e2xxxxx
+https://bw.io//exchange/entrust/controller/website/EntrustController/getEntrustById

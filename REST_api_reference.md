@@ -933,24 +933,73 @@ response 结构解析：
         "pageNum":1,
         "list":[
             {
-                "withdrawalId":"W6527498439872634880",
-                "fees":"0.500000000000000000",
-                "withdrawalAddress":"okbtothemoon_941657",
-                "userApplyWithdrawId":"7mC0kZjN7qK",
-                "userId":"7m5eLPzwC2q",
-                "currencyId":"7",
-                "amount":"10.000000000000000000",
-                "state":1,
-                "verifyStatus":1,
-                "verifyTime":1556276956142,
-                "verifyUid":"7fN6zYH8GvY",
-                "verifyRemark":"Audit Approve!",
-                "createTime":1556276903656,
-                "modifyTime":1556276956142,
-                "modifyUid":"7fN6zYH8GvY",
-                "remark":"Audit Approve!",
-                "userName":"18680392604",
-                "actuallyAmount":"9.500000000000000000"
+                "withdrawalId":"W6527498439872634880",  // 提币id
+                "fees":"0.500000000000000000",  // 提币手续费
+                "withdrawalAddress":"okbtothemoon_941657",  // 提币地址
+                "userApplyWithdrawId":"7mC0kZjN7qK",  // 提币记录id
+                "userId":"7m5eLPzwC2q",  // 用户id
+                "currencyId":"7",  // 币种id
+                "amount":"10.000000000000000000",  // 提币数量
+                "state":1,  // 状态，1:正常，-1:删除
+                "verifyStatus":1,  // 审核状态，0:待审核，1:审核通过，-1:审核不通过
+                "verifyTime":1556276956142,  // 审核时间
+                "verifyUid":"7fN6zYH8GvY",  // 审核人id
+                "verifyRemark":"Audit Approve!",  // 审核一件
+                "createTime":1556276903656,   //提币时间
+                "modifyTime":1556276956142,  //修改id
+                "modifyUid":"7fN6zYH8GvY",  修改改id
+                "remark":"Audit Approve!",  // 备注
+                "userName":"18680392604",  // 用户名
+                "actuallyAmount":"9.500000000000000000"  // 实际到账数量
+            }
+        ]
+    },
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
+
+### GET /exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress 查询提币地址
+
+例：
+```
+https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress?currencyId=7&pageIndex=1&pageSize=2
+```
+
+请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| currencyId    |true          |string    |币种id |||
+| pageIndex    |true          |string    |页码|||
+| pageSize    |true          |string    |每页条数 |||
+
+
+response 结构解析：
+
+```
+{
+    "datas":{
+        "totalRow":1,
+        "totalPage":1,
+        "pageSize":2,
+        "pageNum":1,
+        "list":[
+            {
+                "userFundAddressId":"7mC0iQHunbs",  // 地址id
+                "userId":"7m5eLPzwC2q",  // 用户id
+                "currencyId":"7",  // 币种id
+                "type":1,  // 地址类型：1:提币地址，2:充币地址
+                "address":"okbtothemoon_941657", //  提币目标地址
+                "userName":"13780392604",  // 用户名
+                "status":"1",  // 状态，1:正常，-1:删除
+                "createTime":1556276874509,  // 提币时间
+                "modifyTime":0,
+                "remark":"okex_eos",  //地址备注
+                "currencyName":"eos"  //提币币种
             }
         ]
     },

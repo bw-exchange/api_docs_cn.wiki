@@ -7,7 +7,7 @@
 
 基于安全考虑，除行情API 外的 API 请求都必须进行签名运算。一个合法的请求由以下几部分组成：
 
-* 方法请求地址 即访问服务器地址：https://www.bw.io/，比如https://www.bw.io/v1/order/orders
+* 方法请求地址 即访问服务器地址：https://www.bw.io/
 
 * API 访问密钥（AccessKey） 您申请的 APIKEY 中的AccessKey
 
@@ -34,7 +34,7 @@
 
 例：
 ```
-https://bw.io/ /exchange/entrust/controller/website/EntrustController/getEntrustById
+https://bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById
  参数规则：key=value
  参数内容：marketId=318,entrustId=E658098948790XXX4336
  Apiid:7eESLc0xXXXXeESLXXX69J
@@ -75,4 +75,4 @@ Signature=md5(7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336ma
 
 最终，发送到服务器的 API 请求应该为：
 
-https://bw.io//exchange/entrust/controller/website/EntrustController/getEntrustById
+https://bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById

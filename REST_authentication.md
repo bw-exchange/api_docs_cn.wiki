@@ -34,7 +34,7 @@
 
 例：
 ```
-https://bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById
+ 接口地址：https://bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById
  参数规则：key=value
  参数内容：marketId=318,entrustId=E658098948790XXX4336
  Apiid:7eESLc0xXXXXeESLXXX69J

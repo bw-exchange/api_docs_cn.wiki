@@ -65,20 +65,20 @@ response 结构解析：
 {
     "datas": [
         [
-            "K",//dataType
-            "318",//marketId
-            "eth_qc",//symbol
-            "1569048600",//timestamp
-            "1533.34",//open
-            "1533.34",//high
-            "1533.34",//low
-            "1533.34",//close
-            "0.016",//volume
-            "0",//change
-            "1",//美元汇率
-            "1M",Kline type
-            "false",// is transfered
-            "24.53"//成交额
+            "K",  //dataType
+            "318",  //marketId
+            "eth_qc",  //symbol
+            "1569048600",  //timestamp
+            "1533.34",  //open
+            "1533.34",  //high
+            "1533.34",  //low
+            "1533.34",  //close
+            "0.016",  //volume
+            "0",  //change
+            "1",  //美元汇率
+            "1M",  //Kline type
+            "false",  // is transfered
+            "24.53"  //成交额
         ],
         [
             "K",
@@ -126,16 +126,16 @@ response 结构解析：
 ```
 {
     "datas": [
-        "318",//marketId
-        "1536.26",//last price
-        "1559.18",//high
-        "1503.49",//low
-        "13189.778",//24h volume
-        "-0.02",// 24h changes
-        "[[1, 1539.86], [2, 1537.77], [3, 1532.82], [4, 1541.81], [5, 1533.95], [6, 1536.26]]",//6小时收盘价列表
-        "1532.3",//buy1
-        "1539.9",//sell1
-        "20182438.2354"// 24h 成交额, 即 sum(每一笔成交价 * 该笔的成交量)
+        "318",  //marketId
+        "1536.26",  //last price
+        "1559.18",  //high
+        "1503.49",  //low
+        "13189.778",  //24h volume
+        "-0.02",  // 24h changes
+        "[[1, 1539.86], [2, 1537.77], [3, 1532.82], [4, 1541.81], [5, 1533.95], [6, 1536.26]]",  //6小时收盘价列表
+        "1532.3",  //buy1
+        "1539.9",  //sell1
+        "20182438.2354"  // 24h 成交额, 即 sum(每一笔成交价 * 该笔的成交量)
     ],
     "resMsg": {
         "message": "success !",
@@ -167,13 +167,13 @@ response 结构解析：
 {
     "datas": [
         [
-            "T",// dataType
-            "318",//marketId
-            "1569049934",//timestamp
-            "ETH_QC",//symbol
-            "ask",//type,ask:sell,bid:buy
-            "1535.77",//price
-            "0.024"//amount
+            "T",  // dataType
+            "318",  //marketId
+            "1569049934",  //timestamp
+            "ETH_QC",  //symbol
+            "ask",  //type,ask:sell,bid:buy
+            "1535.77",  //price
+            "0.024"  //amount
         ],
         [
             "T",
@@ -192,7 +192,6 @@ response 结构解析：
     }
 }
 ```
-
 
 
 ### GET /api/data/v1/entrusts 市场深度行情（单个symbol）
@@ -215,20 +214,20 @@ response 结构解析：
 ```
 {
     "datas": {
-        "asks": [//type,asks:sell,bids:buy
+        "asks": [  //type,asks:sell,bids:buy
             [
-                "1538.38",//price
-                "0.217"//amout
+                "1538.38",  //price
+                "0.217"  //amout
             ],
             [
                 "1538.06",
                 "0.239"
             ]
         ],
-        "bids": [//type,asks:sell,bids:buy
+        "bids": [  //type,asks:sell,bids:buy
             [
-                "1528.81",//price
-                "0.255"//amount
+                "1528.81",  //price
+                "0.255"  //amount
             ],
             [
                 "1528.73",
@@ -245,4 +244,188 @@ response 结构解析：
 }
 ```
 
+## 交易品种信息
 
+
+### GET /exchange/config/controller/website/marketcontroller/getByWebId 获取市场列表
+
+
+例：
+```
+https://www.bw.io/exchange/config/controller/website/marketcontroller/getByWebId
+```
+
+response 结构解析：
+
+```
+{
+    "datas": [
+        {
+            "marketId": "291",  //marketId
+            "webId": "102",  //站点id
+            "serverId": "entrust_bw_23",  //服务id
+            "name": "eos_usdt",  //symbol
+            "leverType": "1",  //type,1:spot,2:margin,// 交易类型，1:现货，2:杠杆
+            "buyerCurrencyId": "11",  // 买方币种id
+            "sellerCurrencyId": "7", // 卖方币种id
+            "amountDecimal": 4,  // 数量精度
+            "priceDecimal": 3,  //价格精度
+            "minAmount": "0.0100000000", // 最小下单量
+            "state": 1,  // 状态，-1:删除，0:停止交易，1:可用，2:暂停
+            "openTime": 1557244800000,  // 开盘时间
+            "defaultFee": "0.00100000",  // 默认费率
+            "createUid": null, 
+            "createTime": 0,
+            "modifyUid": null,
+            "modifyTime": 1561002404748,
+            "combineMarketId": "",
+            "isCombine": 0, 
+            "isMining": 0  // 是否挖矿，0:否，1:是，
+        },
+        {
+            "marketId": "290",
+            "webId": "102",
+            "serverId": "entrust_bw_23",
+            "name": "ltc_usdt",
+            "leverType": "1",
+            "buyerCurrencyId": "11",
+            "sellerCurrencyId": "21",
+            "amountDecimal": 4,
+            "priceDecimal": 2,
+            "minAmount": "0.0010000000",
+            "state": 1,
+            "openTime": 1546358400000,
+            "defaultFee": "0.00100000",
+            "createUid": "wildwolf",
+            "createTime": 1519439010079,
+            "modifyUid": "wildwolf_002",
+            "modifyTime": 1561002491508,
+            "combineMarketId": "",
+            "isCombine": 0,
+            "isMining": 0
+        },
+//more market data here
+    ],
+    "resMsg": {
+        "message": "success !",
+        "method": null,
+        "code": "1"
+    }
+}
+```
+
+
+### GET /exchange/config/controller/website/currencycontroller/getCurrencyList 获取币种列表
+
+
+例：
+```
+https://www.bw.io/exchange/config/controller/website/currencycontroller/getCurrencyList
+```
+
+response 结构解析：
+
+```
+{
+    "datas": [
+        {
+            "currencyId": "431",  // 币种id
+            "name": "gxt",  //币种名称
+            "alias": "gxt",  // 币种昵称
+            "logo": "gxt.svg", // 币种logo
+            "description": "gxt",  // 币种描述
+            "descriptionEnglish": "gxt",  // 币种英文描述
+            "defaultDecimal": 18,  // 币种小数位(精度)-优先级低于 market中的配置
+            "createUid": null,
+            "createTime": 1567995134910,  // 创建时间
+            "modifyUid": null,
+            "modifyTime": 0,
+            "state": 1,  // 状态，默认值为1， -1:删除，0:禁用，1:启用，
+            "mark": "gxt",  //币种符号
+            "totalNumber": "0",  // 总量
+            "publishNumber": "0",  // 已发行量
+            "marketValue": "0",  // 总市值
+            "isLegalCoin": 0,  // 是否为法币，0:否，1:是
+            "needBlockUrl": 1,   // 是否
+            "blockChainUrl": null,  // 区块查询地址
+            "tradeSearchUrl": null,  //交易查询地址
+            "tokenCoinsId": 0,   //如果大于0是另一种币的token，否则等于0
+            "isMining": "0",  // 是否挖矿，0:否，1:是，
+            "arithmetic": null,  //共识算法
+            "founder": null,
+            "teamAddress": null,
+            "remark": null,   // 备注
+            "tokenName": null,
+            "isMemo": 0,
+            "websiteCurrencyId": "7pp9pTt14G8",
+            "drawFlag": 0,
+            "rechargeFlag": 0,
+            "drawFee": "1.00000000",
+            "onceDrawLimit": 10000,
+            "dailyDrawLimit": 10000,
+            "timesFreetrial": "0",
+            "hourFreetrial": "0",
+            "dayFreetrial": "0",
+            "minFee": "0",
+            "inConfigTimes": 100,
+            "outConfigTimes": 100,
+            "minCash": "10000.00000000",
+            "limitAmount": "0",
+            "zbExist": false,
+            "zone": 1
+        },
+        {
+            "currencyId": "430",
+            "name": "9co",
+            "alias": "9co",
+            "logo": "9co.svg",
+            "description": "9co",
+            "descriptionEnglish": "9co",
+            "defaultDecimal": 18,
+            "createUid": null,
+            "createTime": 1567685902002,
+            "modifyUid": null,
+            "modifyTime": 0,
+            "state": 1,
+            "mark": "9co",
+            "totalNumber": "0",
+            "publishNumber": "0",
+            "marketValue": "0",
+            "isLegalCoin": 0,
+            "needBlockUrl": 1,
+            "blockChainUrl": "https://etherscan.io/tx/",
+            "tradeSearchUrl": null,
+            "tokenCoinsId": 0,
+            "isMining": "0",
+            "arithmetic": null,
+            "founder": null,
+            "teamAddress": null,
+            "remark": null,
+            "tokenName": "eth",
+            "isMemo": 0,
+            "websiteCurrencyId": "7pjF1mGMlPc",
+            "drawFlag": 1,
+            "rechargeFlag": 1,
+            "drawFee": "1.50000000",
+            "onceDrawLimit": 10000,
+            "dailyDrawLimit": 100000,
+            "timesFreetrial": "0",
+            "hourFreetrial": "0",
+            "dayFreetrial": "0",
+            "minFee": "0",
+            "inConfigTimes": 12,
+            "outConfigTimes": 36,
+            "minCash": "3.00000000",
+            "limitAmount": "0",
+            "zbExist": false,
+            "zone": 1
+        },
+// more currency data here
+    ],
+    "resMsg": {
+        "message": "success !",
+        "method": null,
+        "code": "1"
+    }
+}
+```

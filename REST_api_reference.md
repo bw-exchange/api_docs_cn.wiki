@@ -374,52 +374,6 @@ response 结构解析：
             "zbExist": false,
             "zone": 1
         },
-        {
-            "currencyId": "430",
-            "name": "9co",
-            "alias": "9co",
-            "logo": "9co.svg",
-            "description": "9co",
-            "descriptionEnglish": "9co",
-            "defaultDecimal": 18,
-            "createUid": null,
-            "createTime": 1567685902002,
-            "modifyUid": null,
-            "modifyTime": 0,
-            "state": 1,
-            "mark": "9co",
-            "totalNumber": "0",
-            "publishNumber": "0",
-            "marketValue": "0",
-            "isLegalCoin": 0,
-            "needBlockUrl": 1,
-            "blockChainUrl": "https://etherscan.io/tx/",
-            "tradeSearchUrl": null,
-            "tokenCoinsId": 0,
-            "isMining": "0",
-            "arithmetic": null,
-            "founder": null,
-            "teamAddress": null,
-            "remark": null,
-            "tokenName": "eth",
-            "isMemo": 0,
-            "websiteCurrencyId": "7pjF1mGMlPc",
-            "drawFlag": 1,
-            "rechargeFlag": 1,
-            "drawFee": "1.50000000",
-            "onceDrawLimit": 10000,
-            "dailyDrawLimit": 100000,
-            "timesFreetrial": "0",
-            "hourFreetrial": "0",
-            "dayFreetrial": "0",
-            "minFee": "0",
-            "inConfigTimes": 12,
-            "outConfigTimes": 36,
-            "minCash": "3.00000000",
-            "limitAmount": "0",
-            "zbExist": false,
-            "zone": 1
-        },
 // more currency data here
     ],
     "resMsg": {
@@ -429,3 +383,270 @@ response 结构解析：
     }
 }
 ```
+
+
+## 账户信息
+
+
+### GET /exchange/user/controller/website/usercontroller/getuserinfo 获取市场列表
+
+
+例：
+```
+https://www.bw.io/exchange/user/controller/website/usercontroller/getuserinfo
+```
+
+
+response 结构解析：
+
+```
+{
+    "datas":{
+        "kakaoPassword":null,  //kakao 密码(韩国)
+        "bindKakao":"0",   //是否绑定kakao
+        "userId":"7m5eLXXXXXC2q",  // userId
+        "userType":1,  
+        "userName":"",    // 用户名
+        "loginName":"130***04",  // 登录名
+        "nickName":"130***04",   // 昵称
+        "photo":null,
+        "countryCode":"+86",  //国家代码
+        "mobile":"+86 130***04",  // 手机号
+        "email":null,  // 邮箱
+        "loginPwdLevel":2,  
+        "safePwdLevel":"",
+        "loginPwd":"1",
+        "safePwd":null,
+        "assistCoin":"btc",
+        "isBusinesUser":0,
+        "merchantName":"",
+        "realAuth":"",
+        "realName":"",
+        "realAuthFailReason":"",
+        "isBank":"",
+        "realAuthType":"",
+        "loginMobileAuth":0,
+        "loginEmailAuth":0,
+        "loginGoogleAuth":1,
+        "mobileStatus":0,  // 审核状态，0:未审核，1:审核中
+        "googleStatus":0,
+        "mobileAuth":1,  
+        "emailAuth":0,  //是否邮箱验证，0:否，1:是
+        "googleAuth":1,  //是否谷歌验证，0:否，1:是
+        "safePwdAuth":0,
+        "isWechat":"",
+        "isAlipay":"",
+        "mobileAuthFailReason":"",
+        "googleAuthFailReason":"",
+        "recommendCode":"N2X1ZUxQXSEDMnE=",  // 推荐码
+        "roleIds":null,
+        "roleNames":null,
+        "status":0,
+        "loginAuth":3,
+        "tradeAuth":1,
+        "withdrawAuth":3,
+        "externalUserId":null,
+        "externalUidType":null,
+        "recommendCount":null,  //推荐人数
+        "registerTime":null,
+        "verifyStatus":"0",
+        "videoVerifyStatus":"0",
+        "isTrue":false,
+        "godLogin":null
+    },
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
+
+
+
+### GET /exchange/fund/controller/website/fundcontroller/findbypage 获取用户所有资金信息
+
+
+例：
+```
+https://www.bw.io/exchange/fund/controller/website/fundcontroller/findbypage
+```
+
+请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| pageSize      |false          |int    |每页行数|||
+| pageNum    |false          |int    | 页码 |||
+
+response 结构解析：
+
+```
+{
+    "datas":{
+        "totalRow":6,
+        "pageSize":99,
+        "list":[
+            {
+                "depositAmount":"0",
+                "amount":"0.000090000000000000",  // 当前币种可用数量
+                "accountType":0,
+                "depositAddress":"1Atxn1snU7kdPYUskdsTQ14tsZxNdLbwtq",
+                "userId":"7m5eLPzwC2q",  // 用户id
+                "currencyTypeId":2,  // 币种id
+                "fundId":"F6527108784954171392",
+                "freeze":"0.009900000000000000",  // 当前币种冻结数量
+                "modifyTime":"2019-04-25 17:20:08.263325",
+                "webId":"102",
+                "createTime":"2019-04-25 17:20:02.647572",
+                "withdrawalAmount":"0",
+                "withdrawalQuota":"0"
+            },
+// more balance data here
+        ],
+        "pageNum":1
+    },
+    "resMsg":{
+        "code":"1",
+        "message":"success !"
+    }
+}
+```
+
+
+## 交易
+
+
+### GET /exchange/entrust/controller/website/EntrustController/addEntrust 下单
+
+
+例：
+```
+https://www.bw.io/exchange/entrust/controller/website/EntrustController/addEntrust
+```
+
+请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| amount      |true          |int    |下单数量|||
+| type    |true          |int    | 页码 |||
+| rangeType      |true          |int    |每页行数|||
+| marketId    |true          |string    | 页码 |||
+| price    |true          |int    | 页码 |||
+
+> bw.com 的下单接口为异步下单接口，是否下单成功，请调用订单状态查询接口进行最终的确认；
+
+response 结构解析：
+
+```
+{
+    "datas":{
+        "entrustId":"E6581105708337483776"   // 订单id
+    },
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
+
+
+### GET  /exchange/entrust/controller/website/EntrustController/cancelEntrust 撤单
+
+
+例：
+```
+https://www.bw.io/exchange/entrust/controller/website/EntrustController/cancelEntrust
+```
+
+请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| entrustId      |true          |int    |订单id|||
+| marketId    |true          |string    |市场id |||
+
+> bw.com 的撤单接口为异步接口，是否撤单成功，请调用订单状态查询接口进行最终的确认；
+
+response 结构解析：
+
+```
+{
+    "datas":null,
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
+
+### GET  /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage 按marketid 查询未成交订单
+
+
+例：
+```
+https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage?marketId=318&pageIndex=1&pageSize=10
+```
+
+请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| marketId    |true          |string    |市场id |||
+| pageSize      |true          |int    |每页条数|||
+| pageIndex      |true          |int    |页码|||
+
+
+response 结构解析：
+
+```
+{
+    "datas":{
+        "entrustList":[
+            {
+                "entrustId":"E6581108027628212224",  // 订单id
+                "sequeueId":6581108027628212000,
+                "webId":"102",
+                "customerOrderId":null,
+                "userId":"7m5eLPzwC2q",
+                "price":"1450",   // 下单价格
+                "rangeType":0,  // 区间类型，0:现价委托，1:区间委托
+                "rangeHighPrice":null,
+                "rangeLowPrice":null,
+                "amount":"14.05",  // 下单数量
+                "totalMoney":"20372.50",  // 总金额
+                "completeAmount":"0",  // 已成交数量
+                "completeTotalMoney":"0",  // 已成交金额
+                "dealTimes":0,  // 交易处理次数
+                "type":1,  // 订单类型，0:卖出，1:买入，-1:取消
+                "entrustType":0,  // 委托类型，0:普通现价委托，1:杠杆委托
+                "status":0,  // 订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
+                "freezeId":"Z6581108013560913920",
+                "marketId":"318",  // 订单marketId
+                "createTime":1569058424861,
+                "originalWebId":"102",
+                "originalMarketId":"318",   
+                "hedgingId":null,
+                "tempDealTimes":0,
+                "availabelAmount":"14.05"  // 未成交数量
+            }
+        ],
+        "totalRow":1, // 总行数
+        "pageNum":1,  // 页码
+        "pageSize":10,  // 每页条数
+        "totalPage":1  // 总页数
+    },
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
+
+
+
+

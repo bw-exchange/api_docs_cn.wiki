@@ -60,7 +60,7 @@ https://bw.io//exchange/entrust/controller/website/EntrustController/getEntrustB
 ```
 entrustIdE658098948790XXX4336marketId318
 ```
-3. 组合签名内容,进行md5 加密,signData=Apiid+Timestamp+参数拼接内容+ SecretKey
+3. 组合签名内容,进行md5 加密,Signature=md5(Apiid+Timestamp+参数拼接内容+ SecretKey)
 
 ```
 Signature=md5(7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX)

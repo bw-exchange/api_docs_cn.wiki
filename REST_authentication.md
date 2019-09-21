@@ -49,9 +49,13 @@ API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确
 
 ### 计算签名所需的步骤：
 
-1. 规范要计算签名的请求 因为使用 md5 进行签名计算时，使用不同内容计算得到的结果会完全不同。所以在进行签名计算前，请先对请求进行规范化处理。下面以查询某订单详情请求为例进行说明
-https://bw.io//exchange/entrust/controller/website/EntrustController/getEntrustById
+1. 规范要计算签名的请求 因为使用 md5 进行签名计算时，使用不同内容计算得到的结果会完全不同。所以在进行签名计算前，请先对请求进行规范化处理。
+
+下面以查询某订单详情请求为例进行说明
+
+
 ```
+ 接口地址：https://bw.io//exchange/entrust/controller/website/EntrustController/getEntrustById
  参数规则：key=value，
  参数内容：marketId=318,entrustId=E658098948790XXX4336
 ```
@@ -75,4 +79,4 @@ Signature=md5(7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336ma
 
 最终，发送到服务器的 API 请求应该为：
 
-https://bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById
+https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E658098948790XXX4336&marketId=318

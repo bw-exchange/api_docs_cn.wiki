@@ -49,7 +49,7 @@ symbol 规则：
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
-|marketId       |false          |int    |市场id，和市场名传一个即可|||
+|marketId       |true          |int    |市场id，和市场名传一个即可|||
 | marketName    |false          |string    |市场名，和市场id传一个即可|||
 | type       |true          |string    |K线类型，||1M，5M，15M，30M，1H，1D，1W|
 | dataSize       |false          |int    |数据量，最多为500||0<=dataSize<=500|
@@ -113,7 +113,7 @@ response 结构解析：
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
-|marketId       |false          |int    |市场id，和市场名传一个即可|||
+|marketId       |true          |int    |市场id，和市场名传一个即可|||
 | marketName    |false          |string    |市场名，和市场id传一个即可|||
 
 例：
@@ -146,7 +146,103 @@ response 结构解析：
 ```
 
 
+### GET /api/data/v1/trades 单个symbol最新成交记录
+
+请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| marketId      |true          |int    |市场id，和市场名传一个即可|||
+| marketName    |false          |string    |市场名，和市场id传一个即可|||
+| dataSize       |false          |int    |数据量，最多为20||0<=dataSize<=20|
+
+例：
+```
+https://www.bw.io/api/data/v1/trades?marketId=318&dataSize=2
+```
+
+response 结构解析：
+
+```
+{
+    "datas": [
+        [
+            "T",// dataType
+            "318",//marketId
+            "1569049934",//timestamp
+            "ETH_QC",//symbol
+            "ask",//type,ask:sell,bid:buy
+            "1535.77",//price
+            "0.024"//amount
+        ],
+        [
+            "T",
+            "318",
+            "1569049920",
+            "ETH_QC",
+            "ask",
+            "1535.47",
+            "0.012"
+        ]
+    ],
+    "resMsg": {
+        "code": "1",
+        "method": null,
+        "message": "success !"
+    }
+}
+```
 
 
+
+### GET /api/data/v1/entrusts 市场深度行情（单个symbol）
+
+请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| marketId      |true          |int    |市场id，和市场名传一个即可|||
+| marketName    |false          |string    |市场名，和市场id传一个即可|||
+| dataSize       |false          |int    |数据量，最多为50||0<=dataSize<=50|
+
+例：
+```
+https://www.bw.io/api/data/v1/entrusts?marketId=318&dataSize=2
+```
+
+response 结构解析：
+
+```
+{
+    "datas": {
+        "asks": [//type,asks:sell,bids:buy
+            [
+                "1538.38",//price
+                "0.217"//amout
+            ],
+            [
+                "1538.06",
+                "0.239"
+            ]
+        ],
+        "bids": [//type,asks:sell,bids:buy
+            [
+                "1528.81",//price
+                "0.255"//amount
+            ],
+            [
+                "1528.73",
+                "5.981"
+            ]
+        ],
+        "timestamp": "1569050024"
+    },
+    "resMsg": {
+        "message": "success !",
+        "method": null,
+        "code": "1"
+    }
+}
+```
 
 

@@ -9,7 +9,7 @@
 
 * 方法请求地址 即访问服务器地址：https://www.bw.io/
 
-* API 访问密钥（AccessKey） 您申请的 APIKEY 中的AccessKey
+* API 访问密钥（Apiid） 您申请的 APIKEY 中的AccessKey
 
 * 时间戳（Timestamp） 您发出请求的时间 (UTC 时区) (UTC 时区) (UTC 时区) 。在查询请求中包含此值有助于防止第三方截取您的请求。如：2017-05-11T16:22:06。再次强调是 (UTC 时区) 。
 

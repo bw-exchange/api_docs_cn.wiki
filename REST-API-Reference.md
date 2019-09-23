@@ -13,21 +13,20 @@ symbol 规则：
 |市场行情|[/api/data/v1/tickers](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-apidatav1tickers-%E8%8E%B7%E5%8F%96%E5%8D%95%E4%B8%AA%E5%B8%81%E7%A7%8D%E7%9A%84%E5%B8%82%E5%9C%BA%E8%A1%8C%E6%83%85)|GET||市场深度行情（单个symbol）|N|
 |市场行情|[/api/data/v1/trades](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-apidatav1trades-%E5%8D%95%E4%B8%AAsymbol%E6%9C%80%E6%96%B0%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)|GET||单个symbol最新成交记录|N|
 |市场行情|[/api/data/v1/entrusts](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-apidatav1entrusts-%E5%B8%82%E5%9C%BA%E6%B7%B1%E5%BA%A6%E8%A1%8C%E6%83%85%E5%8D%95%E4%B8%AAsymbol)|GET||市场深度行情（单个symbol）|N|
-|交易品种信息|/exchange/config/controller/website/marketcontroller/getByWebId|POST/GET||获取市场列表|N|
-|交易品种信息|/exchange/config/controller/website/currencycontroller/getCurrencyList|POST||获取币种列表|N|
-|账户信息|/exchange/user/controller/website/usercontroller/getuserinfo|POST||获取用户信息|Y|
-|账户信息|/exchange/fund/controller/website/fundcontroller/findbypage|POST|json|获取用户信息|Y|
-|交易|/exchange/entrust/controller/website/EntrustController/addEntrust|POST|json|下单|Y|
-|交易|/exchange/entrust/controller/website/EntrustController/cancelEntrust|POST|json|按order-id撤销一个订单|Y|
-|交易|/exchange/entrust/controller/website/EntrustController/addEntrust|POST|json|下单|Y|
-|交易|/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage|GET|key=value|查询用户当前未成交订单(分页查询)|Y|
-|交易|/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache|GET|key=value|旧版-查询用户当前未成交订单（up to 20）|Y|
-|交易|/exchange/entrust/controller/website/EntrustController/getUserEntrustList|GET|json|分页查询历史委托委托（只查询已经成交和已经取消的委托记录）|Y|
-|交易| /exchange/entrust/controller/website/EntrustController/getEntrustById|GET|key=value|根据order-id查询订单详情|Y|
-|充提币|/exchange/fund/controller/website/fundcontroller/getPayinAddress|POST|json|获取充币地址|Y|
-|充提币|exchange/fund/controller/website/fundcontroller/getPayinCoinRecord|POST|json|查询充币记录|Y|
-|充提币|/exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord|GET|key=value|查询提币记录|Y|
-|充提币|/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress|GET|key=value|根据order-id查询订单详情|Y|
+|交易品种信息|[/exchange/config/controller/website/marketcontroller/getByWebId](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-exchangeconfigcontrollerwebsitemarketcontrollergetbywebid-%E8%8E%B7%E5%8F%96%E5%B8%82%E5%9C%BA%E5%88%97%E8%A1%A8)|POST/GET||获取市场列表|N|
+|交易品种信息|[/exchange/config/controller/website/currencycontroller/getCurrencyList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-exchangeconfigcontrollerwebsitecurrencycontrollergetcurrencylist-%E8%8E%B7%E5%8F%96%E5%B8%81%E7%A7%8D%E5%88%97%E8%A1%A8)|POST||获取币种列表|N|
+|账户信息|[/exchange/user/controller/website/usercontroller/getuserinfo](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-exchangeusercontrollerwebsiteusercontrollergetuserinfo-%E8%8E%B7%E5%8F%96%E5%B8%82%E5%9C%BA%E5%88%97%E8%A1%A8)|POST||获取用户信息|Y|
+|账户信息|[/exchange/fund/controller/website/fundcontroller/findbypage](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#post-exchangefundcontrollerwebsitefundcontrollerfindbypage-%E8%8E%B7%E5%8F%96%E7%94%A8%E6%88%B7%E6%89%80%E6%9C%89%E8%B5%84%E9%87%91%E4%BF%A1%E6%81%AF)|POST|json|获取用户信息|Y|
+|交易|[/exchange/entrust/controller/website/EntrustController/addEntrust](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#post-exchangeentrustcontrollerwebsiteentrustcontrolleraddentrust-%E4%B8%8B%E5%8D%95)|POST|json|下单|Y|
+|交易|[/exchange/entrust/controller/website/EntrustController/cancelEntrust](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#post--exchangeentrustcontrollerwebsiteentrustcontrollercancelentrust-%E6%92%A4%E5%8D%95)|POST|json|按order-id撤销一个订单|Y|
+|交易|[/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get--exchangeentrustcontrollerwebsiteentrustcontrollergetuserentrustrecordfromcachewithpage-%E6%8C%89marketid-%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)|GET|key=value|查询用户当前未成交订单(分页查询)|Y|
+|交易|[/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get--exchangeentrustcontrollerwebsiteentrustcontrollergetuserentrustrecordfromcache-%E6%97%A7%E7%89%88-%E6%8C%89marketid-%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)|GET|key=value|旧版-查询用户当前未成交订单（up to 20）|Y|
+|交易|[/exchange/entrust/controller/website/EntrustController/getUserEntrustList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get--exchangeentrustcontrollerwebsiteentrustcontrollergetuserentrustlist-%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98%E5%A7%94%E6%89%98)|GET|json|分页查询历史委托委托（只查询已经成交和已经取消的委托记录）|Y|
+|交易| [/exchange/entrust/controller/website/EntrustController/getEntrustById](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get---exchangeentrustcontrollerwebsiteentrustcontrollergetentrustbyid-%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98%E5%A7%94%E6%89%98)|GET|key=value|根据order-id查询订单详情|Y|
+|充提币|[/exchange/fund/controller/website/fundcontroller/getPayinAddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#post-exchangefundcontrollerwebsitefundcontrollergetpayinaddress-%E6%9F%A5%E8%AF%A2%E5%85%85%E5%B8%81%E8%AE%B0%E5%BD%95)|POST|json|获取充币地址|Y|
+|充提币|[exchange/fund/controller/website/fundcontroller/getPayinCoinRecord](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#post-exchangefundcontrollerwebsitefundcontrollergetpayincoinrecord-%E6%9F%A5%E8%AF%A2%E5%85%85%E5%B8%81%E8%AE%B0%E5%BD%95)|POST|json|查询充币记录|Y|
+|充提币|[/exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-exchangefundcontrollerwebsitefundwebsitecontrollergetpayoutcoinrecord-%E6%9F%A5%E8%AF%A2%E6%8F%90%E5%B8%81%E8%AE%B0%E5%BD%95)|GET|key=value|查询提币记录|Y|
+|充提币|[/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-exchangefundcontrollerwebsitefundwebsitecontrollergetwithdrawaddress-%E6%9F%A5%E8%AF%A2%E6%8F%90%E5%B8%81%E5%9C%B0%E5%9D%80)|GET|key=value|根据order-id查询订单详情|Y|
 
 
 ## 响应数据:

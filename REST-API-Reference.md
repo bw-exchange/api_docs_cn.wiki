@@ -10,9 +10,9 @@ symbol 规则：
 |接口数据类型	|请求方法	|类型|参数格式	|描述	|需要验签|
 |---------------|---------------|----|---|--------|----------|
 |市场行情|[/api/data/v1/klines](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-apidatav1klines-%E8%8E%B7%E5%8F%96k%E7%BA%BF%E6%95%B0%E6%8D%AE)|GET||k 线|N|
-|市场行情|/api/data/v1/tickers|GET||市场深度行情（单个symbol）|N|
-|市场行情|/api/data/v1/trades|GET||单个symbol最新成交记录|N|
-|市场行情|/api/data/v1/entrusts|GET||市场深度行情（单个symbol）|N|
+|市场行情|[/api/data/v1/tickers](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-apidatav1tickers-%E8%8E%B7%E5%8F%96%E5%8D%95%E4%B8%AA%E5%B8%81%E7%A7%8D%E7%9A%84%E5%B8%82%E5%9C%BA%E8%A1%8C%E6%83%85)|GET||市场深度行情（单个symbol）|N|
+|市场行情|[/api/data/v1/trades](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-apidatav1trades-%E5%8D%95%E4%B8%AAsymbol%E6%9C%80%E6%96%B0%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95)|GET||单个symbol最新成交记录|N|
+|市场行情|[/api/data/v1/entrusts](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-apidatav1entrusts-%E5%B8%82%E5%9C%BA%E6%B7%B1%E5%BA%A6%E8%A1%8C%E6%83%85%E5%8D%95%E4%B8%AAsymbol)|GET||市场深度行情（单个symbol）|N|
 |交易品种信息|/exchange/config/controller/website/marketcontroller/getByWebId|POST/GET||获取市场列表|N|
 |交易品种信息|/exchange/config/controller/website/currencycontroller/getCurrencyList|POST||获取币种列表|N|
 |账户信息|/exchange/user/controller/website/usercontroller/getuserinfo|POST||获取用户信息|Y|

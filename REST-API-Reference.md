@@ -1,6 +1,6 @@
 # API Reference
 
-#### 签名规则，请详细看[签名规则说明文档]()
+#### 签名规则，请详细看[签名规则说明文档](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-%E7%AD%BE%E5%90%8D%E8%AE%A4%E8%AF%81(%E9%87%8D%E8%A6%81%EF%BC%8C%E8%AF%B7%E4%BB%94%E7%BB%86%E9%98%85%E8%AF%BB))
 
 symbol 规则：
 基础币种+计价币种。如BTC/USDT，symbol为btc_usdt；ETH/BTC， symbol为eth_btc。以此类推
@@ -36,7 +36,7 @@ symbol 规则：
 |---------------|---------------|-------|-------|-------|
 |datas|true|Array|返回的K线数据集合||
 |resMsg|true|Obeject|返回的结果信息||
-|resMsg.code|true|string|返回码||
+|resMsg.code|true|string|返回码|1:成功，其他错误，见[错误码文档]()|
 |resMsg.message|true|string|返回结果的信息描述||
 |resMsg.method|false|string|||
 

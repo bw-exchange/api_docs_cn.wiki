@@ -861,7 +861,7 @@ https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinAddres
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
-| currencyTypeName    |true          |string    |币种名称 ||eos|
+| currencyTypeName    |true          |string    |币种名称 |||
 
 response 结构解析：
 
@@ -909,7 +909,7 @@ https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinCoinRe
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
-| currencyTypeName    |true          |string    |币种名称 ||eos|
+| currencyTypeName    |true          |string    |币种名称 |||
 | sort    |false          |int    |是否排序 ||1:升序排序|
 | pageNum    |true          |string    |页码|||
 | pageSize    |true          |string    |每页条数 |||

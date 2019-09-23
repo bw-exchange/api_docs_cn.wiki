@@ -721,7 +721,7 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 | marketId    |true          |string    |市场id |||
 | pageIndex    |true          |int    |页码 |||
 | pageSize    |true          |int    |每页条数 |||
-| type    |false          |int   | 委托类型，0:卖出 1:买入  -1:取消 |||
+| type    |false          |int   | 委托类型 ||0:卖出 1:买入  -1:取消|
 | status    |false          |int    |订单状态 ||-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交|
 | startDateTime    |false          |timestamp    |委托下单的结束时间，13位时间戳 |||
 | endDateTime    |false          |timestamp    |委托下单的结束时间，13位时间戳 |||
@@ -850,11 +850,11 @@ response 结构解析：
 
 
 
-### POST /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord 查询充币记录
+### POST /exchange/fund/controller/website/fundcontroller/getPayinAddress 查询充币记录
 
 例：
 ```
-https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinCoinRecord
+https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinAddress
 ```
 
 请求参数:
@@ -862,40 +862,17 @@ https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinCoinRe
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | currencyTypeName    |true          |string    |币种名称 ||eos|
-| sort    |false          |int    |是否排序 ||1:升序排序|
-| pageNum    |true          |string    |页码|||
-| pageSize    |true          |string    |每页条数 |||
-
 
 response 结构解析：
 
 ```
+memo 格式，如：EOS
 {
     "datas":{
-        "totalRow":2,
-        "totalPage":1,
-        "pageSize":2,
-        "pageNum":1,
-        "list":[
-            {
-                "depositId":"D6574268549744189441",  // 充币id
-                "amount":"54.753589700000000000",  // 充币数量
-                "txId":"INNER_SYSTEM_TRANSFER_1198941",  // 交易id
-                "confirmTimes":0,  // 确认数
-                "depositAddress":"bweosdeposit_787928102918558272",  // 充币地址
-                "depositTime":null,
-                "createTime":"2019-09-02 20:36:08.0",  // 充币时间
-                "status":1,  // 充币状态， 0:未到账，1:已到账
-                "type":4,  
-                "syncId":"1198941",
-                "tableName":null,
-                "orderNo":null,
-                "webId":null,
-                "userId":"7m5eLPzwC2q",  // 用户id
-                "currencyTypeId":7  // 币种id
-            },
-// more data here
-        ]
+        "isMemo":true,   // 是否为memo 格式，false：否，true ：是
+        "address":"bweosdeposit_787928102918558272",  // 充币地址
+        "memo":"787928102918558272",  // 币种memo
+        "account":"bweosdeposit"  // 币种账户
     },
     "resMsg":{
         "message":"success !",
@@ -904,6 +881,22 @@ response 结构解析：
     }
 }
 ```
+```
+非memo 格式，如：BTC
+
+{
+    "datas":{
+        "isMemo":false,  // 是否为memo 格式，false：否，true ：是
+        "address":"1Atxn1snU7kdPYUskdsTQ14tsZxNdLbwtq"  // 充币地址
+    },
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
+
 
 ### POST /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord 查询充币记录
 
@@ -1000,7 +993,7 @@ response 结构解析：
                 "verifyStatus":1,  // 审核状态，0:待审核，1:审核通过，-1:审核不通过
                 "verifyTime":1556276956142,  // 审核时间
                 "verifyUid":"7fN6zYH8GvY",  // 审核人id
-                "verifyRemark":"Audit Approve!",  // 审核一件
+                "verifyRemark":"Audit Approve!",  // 审核意见
                 "createTime":1556276903656,   //提币时间
                 "modifyTime":1556276956142,  //修改id
                 "modifyUid":"7fN6zYH8GvY",  修改改id

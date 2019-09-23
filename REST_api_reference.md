@@ -849,6 +849,62 @@ response 结构解析：
 ## 充提币
 
 
+
+### POST /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord 查询充币记录
+
+例：
+```
+https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinCoinRecord
+```
+
+请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| currencyTypeName    |true          |string    |币种名称 ||eos|
+| sort    |false          |int    |是否排序 ||1:升序排序|
+| pageNum    |true          |string    |页码|||
+| pageSize    |true          |string    |每页条数 |||
+
+
+response 结构解析：
+
+```
+{
+    "datas":{
+        "totalRow":2,
+        "totalPage":1,
+        "pageSize":2,
+        "pageNum":1,
+        "list":[
+            {
+                "depositId":"D6574268549744189441",  // 充币id
+                "amount":"54.753589700000000000",  // 充币数量
+                "txId":"INNER_SYSTEM_TRANSFER_1198941",  // 交易id
+                "confirmTimes":0,  // 确认数
+                "depositAddress":"bweosdeposit_787928102918558272",  // 充币地址
+                "depositTime":null,
+                "createTime":"2019-09-02 20:36:08.0",  // 充币时间
+                "status":1,  // 充币状态， 0:未到账，1:已到账
+                "type":4,  
+                "syncId":"1198941",
+                "tableName":null,
+                "orderNo":null,
+                "webId":null,
+                "userId":"7m5eLPzwC2q",  // 用户id
+                "currencyTypeId":7  // 币种id
+            },
+// more data here
+        ]
+    },
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
+
 ### POST /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord 查询充币记录
 
 例：

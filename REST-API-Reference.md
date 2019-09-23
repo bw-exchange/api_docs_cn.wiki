@@ -9,7 +9,7 @@ symbol 规则：
 
 |接口数据类型	|请求方法	|类型|参数格式	|描述	|需要验签|
 |---------------|---------------|----|---|--------|----------|
-|市场行情|[/api/data/v1/klines](#GET /api/data/v1/klines 获取K线数据)|GET||k 线|N|
+|市场行情|[/api/data/v1/klines](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-apidatav1klines-%E8%8E%B7%E5%8F%96k%E7%BA%BF%E6%95%B0%E6%8D%AE)|GET||k 线|N|
 |市场行情|/api/data/v1/tickers|GET||市场深度行情（单个symbol）|N|
 |市场行情|/api/data/v1/trades|GET||单个symbol最新成交记录|N|
 |市场行情|/api/data/v1/entrusts|GET||市场深度行情（单个symbol）|N|

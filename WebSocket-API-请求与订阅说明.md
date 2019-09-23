@@ -1,6 +1,6 @@
 # 请求与订阅说明
 ## 1. 访问地址 
-> wss://api.huobi.pro/ws
+> wss://kline.bw.io/websocket
 ## 2. WebSocket库
 【ws】 是 Node.js 下的 WebSocket 库。
 ## 3.请求说明

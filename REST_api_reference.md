@@ -51,7 +51,7 @@ symbol 规则：
 |---------------|---------------|-------|-------|-------|-------|
 |marketId       |true          |int    |市场id，和市场名传一个即可|||
 | marketName    |false          |string    |市场名，和市场id传一个即可|||
-| type       |true          |string    |K线类型，||1M，5M，15M，30M，1H，1D，1W|
+| type       |true          |string    |K线类型，||1M:一分钟，5M:五分钟，15M:十五分钟，30M:三十分钟，1H:小时线，1D:日线，1W:周线|
 | dataSize       |false          |int    |数据量，最多为500||0<=dataSize<=500|
 
 例：
@@ -65,18 +65,18 @@ response 结构解析：
 {
     "datas": [
         [
-            "K",  //dataType
-            "318",  //marketId
-            "eth_qc",  //symbol
-            "1569048600",  //timestamp
-            "1533.34",  //open
-            "1533.34",  //high
-            "1533.34",  //low
-            "1533.34",  //close
-            "0.016",  //volume
-            "0",  //change
+            "K",  // 数据类型，K线数据
+            "318",  //marketId，市场id
+            "eth_qc",  //symbol，交易对
+            "1569048600",  //timestamp，时间戳
+            "1533.34",  //open，开盘价
+            "1533.34",  //high，最高价
+            "1533.34",  //low，最低价
+            "1533.34",  //close，收盘价
+            "0.016",  //volume，成交量
+            "0",  //change，涨跌幅
             "1",  //美元汇率
-            "1M",  //Kline type
+            "1M",  //Kline type，K线类型，1分钟：1M
             "false",  // is transfered
             "24.53"  //成交额
         ],
@@ -126,15 +126,15 @@ response 结构解析：
 ```
 {
     "datas": [
-        "318",  //marketId
-        "1536.26",  //last price
-        "1559.18",  //high
-        "1503.49",  //low
-        "13189.778",  //24h volume
-        "-0.02",  // 24h changes
+        "318",  //marketId,市场id
+        "1536.26",  //last price，最新价
+        "1559.18",  //high,最高价
+        "1503.49",  //low,最低价
+        "13189.778",  //24h volume，24h 成交量
+        "-0.02",  // 24h changes 24h 涨跌幅
         "[[1, 1539.86], [2, 1537.77], [3, 1532.82], [4, 1541.81], [5, 1533.95], [6, 1536.26]]",  //6小时收盘价列表
-        "1532.3",  //buy1
-        "1539.9",  //sell1
+        "1532.3",  //buy1 ，买1价
+        "1539.9",  //sell1，卖1价
         "20182438.2354"  // 24h 成交额, 即 sum(每一笔成交价 * 该笔的成交量)
     ],
     "resMsg": {
@@ -167,13 +167,13 @@ response 结构解析：
 {
     "datas": [
         [
-            "T",  // dataType
-            "318",  //marketId
-            "1569049934",  //timestamp
-            "ETH_QC",  //symbol
-            "ask",  //type,ask:sell,bid:buy
-            "1535.77",  //price
-            "0.024"  //amount
+            "T",  // dataType，数据类型，成交数据
+            "318",  //marketId，市场id
+            "1569049934",  //timestamp，时间戳
+            "ETH_QC",  //symbol，交易对
+            "ask",  //type,ask:sell,bid:buy，交易方向，ask:卖，bid:买
+            "1535.77",  //price,价格
+            "0.024"  //amount，数量
         ],
         [
             "T",
@@ -214,20 +214,20 @@ response 结构解析：
 ```
 {
     "datas": {
-        "asks": [  //type,asks:sell,bids:buy
+        "asks": [  //type,asks:sell,bids:buy，买卖盘类型：asks:卖盘，bids:买盘
             [
-                "1538.38",  //price
-                "0.217"  //amout
+                "1538.38",  //price,价格
+                "0.217"  //amout，数量
             ],
             [
                 "1538.06",
                 "0.239"
             ]
         ],
-        "bids": [  //type,asks:sell,bids:buy
+        "bids": [  //type,asks:sell,bids:buy，买卖盘类型：asks:卖盘，bids:买盘
             [
-                "1528.81",  //price
-                "0.255"  //amount
+                "1528.81",  //price，价格
+                "0.255"  //amount，数量
             ],
             [
                 "1528.73",

@@ -529,10 +529,10 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/addEntru
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | amount      |true          |int    |下单数量|||
-| type    |true          |int    | 页码 |||
-| rangeType      |true          |int    |每页行数|||
-| marketId    |true          |string    | 页码 |||
-| price    |true          |int    | 页码 |||
+| type    |true          |int    |买卖方向 ||0:卖，1:买|
+| rangeType      |true          |int    |委托类型 ||0:限价委托 1:区间委托，目前暂时只支持限价委托|
+| marketId    |true          |string    |市场id |||
+| price    |true          |int    | 下单价格 |||
 
 > bw.com 的下单接口为异步下单接口，是否下单成功，请调用订单状态查询接口进行最终的确认；
 

@@ -4,7 +4,7 @@
 ## WebSocket行情，交易推送API
 
 * [WebSocket API 简介](https://github.com/bw-exchange/api_docs_cn/wiki/WebSocket-API-%E7%AE%80%E4%BB%8B)
-* [请求与订阅说明](https://github.com/dabaoliao/api_docs/wiki/WS_request)
+* [请求与订阅说明](https://github.com/bw-exchange/api_docs_cn/wiki/WebSocket-API-%E8%AF%B7%E6%B1%82%E4%B8%8E%E8%AE%A2%E9%98%85%E8%AF%B4%E6%98%8E)
 * [API Reference](https://github.com/dabaoliao/api_docs/wiki/WS_Api_Reference)
 * [错误代码](https://github.com/dabaoliao/api_docs/wiki/WS_error_code)
 * 代码示例：[Java]() [Python]() [Nodejs]()

@@ -464,7 +464,7 @@ response 结构解析：
 
 
 
-### GET /exchange/fund/controller/website/fundcontroller/findbypage 获取用户所有资金信息
+### POST /exchange/fund/controller/website/fundcontroller/findbypage 获取用户所有资金信息
 
 
 例：
@@ -517,7 +517,7 @@ response 结构解析：
 ## 交易
 
 
-### GET /exchange/entrust/controller/website/EntrustController/addEntrust 下单
+### POST /exchange/entrust/controller/website/EntrustController/addEntrust 下单
 
 
 例：
@@ -553,7 +553,7 @@ response 结构解析：
 ```
 
 
-### GET  /exchange/entrust/controller/website/EntrustController/cancelEntrust 撤单
+### POST  /exchange/entrust/controller/website/EntrustController/cancelEntrust 撤单
 
 
 例：

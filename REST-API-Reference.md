@@ -36,7 +36,7 @@ symbol 规则：
 |---------------|---------------|-------|-------|-------|
 |datas|true|Array|返回的K线数据集合||
 |resMsg|true|Obeject|返回的结果信息||
-|resMsg.code|true|string|返回码|1:成功，其他错误，见[错误码文档]()|
+|resMsg.code|true|string|返回码|1:成功，其他错误，见[错误码文档](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API--%E9%94%99%E8%AF%AF%E7%A0%81)|
 |resMsg.message|true|string|返回结果的信息描述||
 |resMsg.method|false|string|||
 

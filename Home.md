@@ -2,7 +2,7 @@
 
 支持所有 **Bw.com** 中的交易对
 
-常见问题请参考[**FAQ**]()
+常见问题请参考[**FAQ**](https://github.com/bw-exchange/api_docs_cn/issues)
 
 ##
 

@@ -769,8 +769,6 @@ https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getpayo
 #### 是否验签: Y
 #### 参数格式: key=value
 
-#### GET  查询提币地址
-
 #### 例:
 ```
 https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress?currencyId=7&pageIndex=1&pageSize=2

@@ -22,7 +22,7 @@
 |交易|查询历史委托委托|GET|Y|json|[/exchange/entrust/controller/website/EntrustController/getUserEntrustList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98%E5%A7%94%E6%89%98)|
 |充提币|获取充币地址|POST|Y|json|[/exchange/fund/controller/website/fundcontroller/getPayinAddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%85%85%E5%B8%81%E5%9C%B0%E5%9D%80)|
 |充提币|查询充币记录|POST|Y|json|[exchange/fund/controller/website/fundcontroller/getPayinCoinRecord](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%85%85%E5%B8%81%E8%AE%B0%E5%BD%95)|
-|充提币|查询提币地址|GET|Y|key=value|[/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E6%8F%90%E5%B8%81%E8%AE%B0%E5%BD%95-1)|
+|充提币|查询提币地址|GET|Y|key=value|[/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E6%8F%90%E5%B8%81%E5%9C%B0%E5%9D%80)|
 |充提币|查询提币记录|GET|Y|key=value|[/exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E6%8F%90%E5%B8%81%E8%AE%B0%E5%BD%95)|
 
 

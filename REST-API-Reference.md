@@ -63,12 +63,11 @@
 | type       |true          |string    |K线类型，||1M:一分钟，5M:五分钟，15M:十五分钟，30M:三十分钟，1H:小时线，1D:日线，1W:周线|
 | dataSize       |false          |int    |数据量，最多为500||0<=dataSize<=500|
 
-### 例：
-```
-https://www.bw.io/api/data/v1/klines?marketId=281&type=1M
-```
+### 例:
 
-### 响应数据：
+> <https://www.bw.io/api/data/v1/klines?marketId=281&type=1M>
+
+### 响应数据:
 
 ```
 {
@@ -279,12 +278,12 @@ https://www.bw.io/exchange/config/controller/website/marketcontroller/getByWebId
 ### GET  获取币种列表
 
 
-例：
+### 例：
 ```
 https://www.bw.io/exchange/config/controller/website/currencycontroller/getCurrencyList
 ```
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
@@ -316,82 +315,6 @@ response 结构解析：
 
 
 ## 账户信息
-
-
-### GET /exchange/user/controller/website/usercontroller/getuserinfo 获取市场列表
-
-
-例：
-```
-https://www.bw.io/exchange/user/controller/website/usercontroller/getuserinfo
-```
-
-
-response 结构解析：
-
-```
-{
-    "datas":{
-        "kakaoPassword":null,  //kakao 密码(韩国)
-        "bindKakao":"0",   //是否绑定kakao
-        "userId":"7m5eLXXXXXC2q",  // userId
-        "userType":1,  
-        "userName":"",    // 用户名
-        "loginName":"130***04",  // 登录名
-        "nickName":"130***04",   // 昵称
-        "photo":null,
-        "countryCode":"+86",  //国家代码
-        "mobile":"+86 130***04",  // 手机号
-        "email":null,  // 邮箱
-        "loginPwdLevel":2,  
-        "safePwdLevel":"",
-        "loginPwd":"1",
-        "safePwd":null,
-        "assistCoin":"btc",
-        "isBusinesUser":0,
-        "merchantName":"",
-        "realAuth":"",
-        "realName":"",
-        "realAuthFailReason":"",
-        "isBank":"",
-        "realAuthType":"",
-        "loginMobileAuth":0,
-        "loginEmailAuth":0,
-        "loginGoogleAuth":1,
-        "mobileStatus":0,  // 审核状态，0:未审核，1:审核中
-        "googleStatus":0,
-        "mobileAuth":1,  
-        "emailAuth":0,  //是否邮箱验证，0:否，1:是
-        "googleAuth":1,  //是否谷歌验证，0:否，1:是
-        "safePwdAuth":0,
-        "isWechat":"",
-        "isAlipay":"",
-        "mobileAuthFailReason":"",
-        "googleAuthFailReason":"",
-        "recommendCode":"N2X1ZUxQXSEDMnE=",  // 推荐码
-        "roleIds":null,
-        "roleNames":null,
-        "status":0,
-        "loginAuth":3,
-        "tradeAuth":1,
-        "withdrawAuth":3,
-        "externalUserId":null,
-        "externalUidType":null,
-        "recommendCount":null,  //推荐人数
-        "registerTime":null,
-        "verifyStatus":"0",
-        "videoVerifyStatus":"0",
-        "isTrue":false,
-        "godLogin":null
-    },
-    "resMsg":{
-        "message":"success !",
-        "method":null,
-        "code":"1"
-    }
-}
-```
-
 
 
 ### POST /exchange/fund/controller/website/fundcontroller/findbypage 获取用户所有资金信息

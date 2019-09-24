@@ -65,7 +65,7 @@
 
 ### 例:
 
-> <https://www.bw.io/api/data/v1/klines?marketId=281&type=1M>
+> [https://www.bw.io/api/data/v1/klines?marketId=281&type=1M](https://www.bw.io/api/data/v1/klines?marketId=281&type=1M?_blank)
 
 ### 响应数据:
 

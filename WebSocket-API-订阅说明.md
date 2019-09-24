@@ -25,6 +25,6 @@
 |Market Tickers|ALL_TRADE_STATISTIC_24H |ADD/DEL|订阅全部交易对的24小时的Ticker数据|
 |Market Tickers-single-market|$marketId_TRADE_STATISTIC_24H |ADD/DEL|依据市场id，订阅单个交易对24小时的Ticker数据|
 
-* $marketId: 市场id，可从接口[xxxx](xxx)获取
+* $marketId: 市场id，可从接口[getByWebId](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-exchangeconfigcontrollerwebsitemarketcontrollergetbywebid-%E8%8E%B7%E5%8F%96%E5%B8%82%E5%9C%BA%E5%88%97%E8%A1%A8)获取
 * $klineType：K 线周期，可选值：1M, 5M, 15M, 30M, 1H, 1D
 * $symbol：交易对, 为marketId相对应的交易对名字，如BTC_USDT

@@ -27,10 +27,20 @@
 
 
 ## 响应数据:
+```
+{
+    "datas":{},
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
 
 |参数名称|	是否必须	|数据类型|	描述|	取值范围|
 |---------------|---------------|-------|-------|-------|
-|datas|true|Array|返回的K线数据集合||
+|datas|true|Array/Object|返回的数据||
 |resMsg|true|Obeject|返回的结果信息||
 |resMsg.code|true|string|返回码|1:成功，其他错误，见[错误码文档](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API--%E9%94%99%E8%AF%AF%E7%A0%81)|
 |resMsg.message|true|string|返回结果的信息描述||
@@ -39,8 +49,11 @@
 
 ## 市场行情
 
-### GET /api/data/v1/klines 获取K线数据
-
+### 接口描述: 获取K线数据
+### 接口类型: GET
+### 接口URL: /api/data/v1/klines 
+### 是否验签: N
+ 
 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
@@ -52,46 +65,28 @@
 
 例：
 ```
-https://www.bw.io/api/data/v1/klines?marketId=318&type=1M
+https://www.bw.io/api/data/v1/klines?marketId=281&type=1M
 ```
 
-response 结构解析：
+响应数据：
 
 ```
 {
     "datas": [
         [
-            "K",  // 数据类型，K线数据
-            "318",  //marketId，市场id
-            "eth_qc",  //symbol，交易对
-            "1569048600",  //timestamp，时间戳
-            "1533.34",  //open，开盘价
-            "1533.34",  //high，最高价
-            "1533.34",  //low，最低价
-            "1533.34",  //close，收盘价
-            "0.016",  //volume，成交量
-            "0",  //change，涨跌幅
-            "1",  //美元汇率
-            "1M",  //Kline type，K线类型，1分钟：1M
-            "false",  // is transfered
-            "24.53"  //成交额
+            "K",          //数据类型，K线数据
+            "281",        //市场id
+            "btc_usdt",   //交易对
+            "1569302520", //时间戳
+            "9741.6",     //开盘价
+            "9741.7",     //最高价
+            "9737.2",     //最低价
+            "9737.3",     //收盘价
+            "5.18",       //成交量
+            "0.0441",     //涨跌幅
+            "1M",         //K线类型，1分钟：1M
+            "50458.35"    //成交额
         ],
-        [
-            "K",
-            "318",
-            "eth_qc",
-            "1569048360",
-            "1534.32",
-            "1534.79",
-            "1533.53",
-            "1533.74",
-            "0.125",
-            "-0.0378",
-            "1",
-            "1M",
-            "false",
-            "191.76"
-        ]
 // more kline data here
     ],
     "resMsg": {
@@ -102,8 +97,12 @@ response 结构解析：
 }
 ```
 
+### 接口描述: 获取市场行情(单个symbol)
+### 接口类型: GET
+### 接口URL: /api/data/v1/tickers 
+### 是否验签: N
 
-### GET /api/data/v1/tickers 获取单个币种的市场行情
+
 
 请求参数:
 

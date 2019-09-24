@@ -54,7 +54,7 @@
 ### 接口URL: /api/data/v1/klines 
 ### 是否验签: N
  
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -63,12 +63,12 @@
 | type       |true          |string    |K线类型，||1M:一分钟，5M:五分钟，15M:十五分钟，30M:三十分钟，1H:小时线，1D:日线，1W:周线|
 | dataSize       |false          |int    |数据量，最多为500||0<=dataSize<=500|
 
-例：
+### 例：
 ```
 https://www.bw.io/api/data/v1/klines?marketId=281&type=1M
 ```
 
-响应数据：
+### 响应数据：
 
 ```
 {
@@ -104,33 +104,34 @@ https://www.bw.io/api/data/v1/klines?marketId=281&type=1M
 
 
 
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
-|marketId       |true          |int    |市场id，和市场名传一个即可|||
-| marketName    |false          |string    |市场名，和市场id传一个即可|||
+| marketId      |true           |int    |市场id，和市场名传一个即可|||
+| marketName    |false          |string |市场名，和市场id传一个即可|||
 
-例：
+### 例:
 ```
-https://www.bw.io/api/data/v1/ticker?marketId=318
+https://www.bw.io/api/data/v1/ticker?marketId=281
 ```
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
     "datas": [
-        "318",  //marketId,市场id
-        "1536.26",  //last price，最新价
-        "1559.18",  //high,最高价
-        "1503.49",  //low,最低价
-        "13189.778",  //24h volume，24h 成交量
-        "-0.02",  // 24h changes 24h 涨跌幅
-        "[[1, 1539.86], [2, 1537.77], [3, 1532.82], [4, 1541.81], [5, 1533.95], [6, 1536.26]]",  //6小时收盘价列表
-        "1532.3",  //buy1 ，买1价
-        "1539.9",  //sell1，卖1价
-        "20182438.2354"  // 24h 成交额, 即 sum(每一笔成交价 * 该笔的成交量)
+        "281",            //市场id
+        "9754.4",         //最新价
+        "9968.8",         //最高价
+        "9631.5",         //最低价
+        "47865.6432",     //24h 成交量
+        "-2.28",          //24h 涨跌幅
+        //6小时收盘价列表
+        "[[1, 9750.1], [2, 9737.1], [3, 9727.5], [4, 9722], [5, 9722.1], [6, 9754.4]]",  
+        "9752.12",        //买1价
+        "9756.69",        //卖1价
+        "469849357.2364"  // 24h 成交额, 即 sum(每一笔成交价 * 该笔的成交量)
     ],
     "resMsg": {
         "message": "success !",
@@ -140,10 +141,12 @@ response 结构解析：
 }
 ```
 
+### 接口描述: 最新成交记录 (单个symbol)
+### 接口类型: GET
+### 接口URL: /api/data/v1/trades 
+### 是否验签: N
 
-### GET /api/data/v1/trades 单个symbol最新成交记录
-
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -151,34 +154,26 @@ response 结构解析：
 | marketName    |false          |string    |市场名，和市场id传一个即可|||
 | dataSize       |false          |int    |数据量，最多为20||0<=dataSize<=20|
 
-例：
+### 例:
 ```
-https://www.bw.io/api/data/v1/trades?marketId=318&dataSize=2
+https://www.bw.io/api/data/v1/trades?marketId=281&dataSize=2
 ```
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
     "datas": [
         [
-            "T",  // dataType，数据类型，成交数据
-            "318",  //marketId，市场id
-            "1569049934",  //timestamp，时间戳
-            "ETH_QC",  //symbol，交易对
-            "ask",  //type,ask:sell,bid:buy，交易方向，ask:卖，bid:买
-            "1535.77",  //price,价格
-            "0.024"  //amount，数量
+            "T",          //数据类型，成交数据
+            "281",        //市场id
+            "1569303302", // 时间戳
+            "BTC_USDT",   //交易对
+            "ask",        //交易方向，ask:卖，bid:买
+            "9745.08",    //价格
+            "0.0026"      //数量
         ],
-        [
-            "T",
-            "318",
-            "1569049920",
-            "ETH_QC",
-            "ask",
-            "1535.47",
-            "0.012"
-        ]
+// more trade detail data here
     ],
     "resMsg": {
         "code": "1",
@@ -188,116 +183,82 @@ response 结构解析：
 }
 ```
 
+### 接口描述: 市场深度Market Depth(单个symbol)
+### 接口类型: GET
+### 接口URL: /api/data/v1/entrusts 
+### 是否验签: N
 
-### GET /api/data/v1/entrusts 市场深度行情（单个symbol）
-
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | marketId      |true          |int    |市场id，和市场名传一个即可|||
 | marketName    |false          |string    |市场名，和市场id传一个即可|||
-| dataSize       |false          |int    |数据量，最多为50||0<=dataSize<=50|
+| dataSize       |false          |int    |数据条数，最多为50||0<=dataSize<=50|
 
-例：
+### 例:
 ```
-https://www.bw.io/api/data/v1/entrusts?marketId=318&dataSize=2
+https://www.bw.io/api/data/v1/entrusts?marketId=281&dataSize=2
 ```
 
-response 结构解析：
-
+### 响应数据:
 ```
 {
-    "datas": {
-        "asks": [  //type,asks:sell,bids:buy，买卖盘类型：asks:卖盘，bids:买盘
+    "datas":{
+        "asks":[           //卖盘
             [
-                "1538.38",  //price,价格
-                "0.217"  //amout，数量
+                "9740.43", //价格
+                "0.0083"   //数量
             ],
-            [
-                "1538.06",
-                "0.239"
-            ]
+           //more market depth data here
         ],
-        "bids": [  //type,asks:sell,bids:buy，买卖盘类型：asks:卖盘，bids:买盘
+        "bids":[           //买盘
             [
-                "1528.81",  //price，价格
-                "0.255"  //amount，数量
+                "9734.33", //价格
+                "0.0133"   //数量
             ],
-            [
-                "1528.73",
-                "5.981"
-            ]
+           //more market depth data here
         ],
-        "timestamp": "1569050024"
+        "timestamp":"1569303520"  //时间戳
     },
-    "resMsg": {
-        "message": "success !",
-        "method": null,
-        "code": "1"
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
     }
 }
 ```
 
 ## 交易品种信息
 
+### 接口描述: 获取市场列表
+### 接口类型: GET
+### 接口URL: /exchange/config/controller/website/marketcontroller/getByWebId 
+### 是否验签: N
+### 请求参数: 无
 
-### GET /exchange/config/controller/website/marketcontroller/getByWebId 获取市场列表
-
-
-例：
+### 例:
 ```
 https://www.bw.io/exchange/config/controller/website/marketcontroller/getByWebId
 ```
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
     "datas": [
-        {
-            "marketId": "291",  //marketId
-            "webId": "102",  //站点id
-            "serverId": "entrust_bw_23",  //服务id
-            "name": "eos_usdt",  //symbol
-            "leverType": "1",  //type,1:spot,2:margin,// 交易类型，1:现货，2:杠杆
-            "buyerCurrencyId": "11",  // 买方币种id
-            "sellerCurrencyId": "7", // 卖方币种id
-            "amountDecimal": 4,  // 数量精度
-            "priceDecimal": 3,  //价格精度
-            "minAmount": "0.0100000000", // 最小下单量
-            "state": 1,  // 状态，-1:删除，0:停止交易，1:可用，2:暂停
-            "openTime": 1557244800000,  // 开盘时间
-            "defaultFee": "0.00100000",  // 默认费率
-            "createUid": null, 
-            "createTime": 0,
-            "modifyUid": null,
-            "modifyTime": 1561002404748,
-            "combineMarketId": "",
-            "isCombine": 0, 
-            "isMining": 0  // 是否挖矿，0:否，1:是，
-        },
-        {
-            "marketId": "290",
-            "webId": "102",
-            "serverId": "entrust_bw_23",
-            "name": "ltc_usdt",
-            "leverType": "1",
-            "buyerCurrencyId": "11",
-            "sellerCurrencyId": "21",
-            "amountDecimal": 4,
-            "priceDecimal": 2,
-            "minAmount": "0.0010000000",
-            "state": 1,
-            "openTime": 1546358400000,
-            "defaultFee": "0.00100000",
-            "createUid": "wildwolf",
-            "createTime": 1519439010079,
-            "modifyUid": "wildwolf_002",
-            "modifyTime": 1561002491508,
-            "combineMarketId": "",
-            "isCombine": 0,
-            "isMining": 0
+        {   "marketId":"281",          //市场id
+            "name":"btc_usdt",         //交易对名称
+            "leverType":"1",           //交易类型，1:现货，2:杠杆
+            "buyerCurrencyId":"11",    //买方币种id
+            "sellerCurrencyId":"2",    //卖方币种id
+            "amountDecimal":4,         //数量精度
+            "priceDecimal":2,          //价格精度
+            "minAmount":"0.0001000000",//最小下单量
+            "state":1,                 //状态，-1:删除，0:停止交易，1:可用，2:暂停
+            "openTime":1556640000000,  //开盘时间
+            "defaultFee":"0.00100000", //默认费率
+            "isMining":0               //是否挖矿，0:否，1:是
         },
 //more market data here
     ],
@@ -309,8 +270,13 @@ response 结构解析：
 }
 ```
 
+### 接口描述: 获取币种列表
+### 接口类型: GET
+### 接口URL: /exchange/config/controller/website/currencycontroller/getCurrencyList
+### 是否验签: N
+### 请求参数: 无
 
-### GET /exchange/config/controller/website/currencycontroller/getCurrencyList 获取币种列表
+### GET  获取币种列表
 
 
 例：
@@ -324,50 +290,19 @@ response 结构解析：
 {
     "datas": [
         {
-            "currencyId": "431",  // 币种id
-            "name": "gxt",  //币种名称
-            "alias": "gxt",  // 币种昵称
-            "logo": "gxt.svg", // 币种logo
-            "description": "gxt",  // 币种描述
-            "descriptionEnglish": "gxt",  // 币种英文描述
-            "defaultDecimal": 18,  // 币种小数位(精度)-优先级低于 market中的配置
-            "createUid": null,
-            "createTime": 1567995134910,  // 创建时间
-            "modifyUid": null,
-            "modifyTime": 0,
-            "state": 1,  // 状态，默认值为1， -1:删除，0:禁用，1:启用，
-            "mark": "gxt",  //币种符号
-            "totalNumber": "0",  // 总量
-            "publishNumber": "0",  // 已发行量
-            "marketValue": "0",  // 总市值
-            "isLegalCoin": 0,  // 是否为法币，0:否，1:是
-            "needBlockUrl": 1,   // 是否
-            "blockChainUrl": null,  // 区块查询地址
-            "tradeSearchUrl": null,  //交易查询地址
-            "tokenCoinsId": 0,   //如果大于0是另一种币的token，否则等于0
-            "isMining": "0",  // 是否挖矿，0:否，1:是，
-            "arithmetic": null,  //共识算法
-            "founder": null,
-            "teamAddress": null,
-            "remark": null,   // 备注
-            "tokenName": null,
-            "isMemo": 0,
-            "websiteCurrencyId": "7pp9pTt14G8",
-            "drawFlag": 0,
-            "rechargeFlag": 0,
-            "drawFee": "1.00000000",
-            "onceDrawLimit": 10000,
-            "dailyDrawLimit": 10000,
-            "timesFreetrial": "0",
-            "hourFreetrial": "0",
-            "dayFreetrial": "0",
-            "minFee": "0",
-            "inConfigTimes": 100,
-            "outConfigTimes": 100,
-            "minCash": "10000.00000000",
-            "limitAmount": "0",
-            "zbExist": false,
-            "zone": 1
+            "currencyId":"2",            //币种id
+            "name":"btc",                //币种名称
+            "alias":"btc",               //币种别名
+            "description":"比特币",       //币种描述
+            "defaultDecimal":2,          //默认精度
+            "state":1,                   //状态，默认值为1， -1:删除，0:禁用，1:启用
+            "mark":"Bitcoin",            //备注
+            "isMemo":0,                  //是否为账户Memo类型币种，0:否，1:是
+            "isMining": "0",             //是否挖矿，0:否，1:是，
+            "drawFee":"0.00100000",      //提币手续费
+            "onceDrawLimit":120,         //单次最大提币额
+            "dailyDrawLimit":300,        //一天最大提币额
+            "createTime": 1567995134910, // 创建时间
         },
 // more currency data here
     ],

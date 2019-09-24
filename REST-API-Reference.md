@@ -50,11 +50,11 @@
 ## 市场行情
 
 ### 接口描述: 获取K线数据
-### 接口类型: GET
-### 接口URL: /api/data/v1/klines 
-### 是否验签: N
+#### 接口类型: GET
+#### 接口URL: /api/data/v1/klines 
+#### 是否验签: N
  
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -63,11 +63,11 @@
 | type       |true          |string    |K线类型，||1M:一分钟，5M:五分钟，15M:十五分钟，30M:三十分钟，1H:小时线，1D:日线，1W:周线|
 | dataSize       |false          |int    |数据量，最多为500||0<=dataSize<=500|
 
-### 例:
+#### 例:
 
 > <https://www.bw.io/api/data/v1/klines?marketId=281&type=1M>
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -97,23 +97,23 @@
 ```
 
 ### 接口描述: 获取市场行情(单个symbol)
-### 接口类型: GET
-### 接口URL: /api/data/v1/tickers 
-### 是否验签: N
+#### 接口类型: GET
+#### 接口URL: /api/data/v1/tickers 
+#### 是否验签: N
 
 
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | marketId      |true           |int    |市场id，和市场名传一个即可|||
 | marketName    |false          |string |市场名，和市场id传一个即可|||
 
-### 例:
+#### 例:
 > <https://www.bw.io/api/data/v1/ticker?marketId=281>
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -139,11 +139,11 @@
 ```
 
 ### 接口描述: 最新成交记录 (单个symbol)
-### 接口类型: GET
-### 接口URL: /api/data/v1/trades 
-### 是否验签: N
+#### 接口类型: GET
+#### 接口URL: /api/data/v1/trades 
+#### 是否验签: N
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -151,10 +151,10 @@
 | marketName    |false          |string    |市场名，和市场id传一个即可|||
 | dataSize       |false          |int    |数据量，最多为20||0<=dataSize<=20|
 
-### 例:
+#### 例:
 > <https://www.bw.io/api/data/v1/trades?marketId=281&dataSize=2>
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -179,11 +179,11 @@
 ```
 
 ### 接口描述: 市场深度Market Depth(单个symbol)
-### 接口类型: GET
-### 接口URL: /api/data/v1/entrusts 
-### 是否验签: N
+#### 接口类型: GET
+#### 接口URL: /api/data/v1/entrusts 
+#### 是否验签: N
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -191,10 +191,10 @@
 | marketName    |false          |string    |市场名，和市场id传一个即可|||
 | dataSize       |false          |int    |数据条数，最多为50||0<=dataSize<=50|
 
-### 例:
+#### 例:
 > <https://www.bw.io/api/data/v1/entrusts?marketId=281&dataSize=2>
 
-### 响应数据:
+#### 响应数据:
 ```
 {
     "datas":{
@@ -225,16 +225,16 @@
 ## 交易品种信息
 
 ### 接口描述: 获取市场列表
-### 接口类型: GET
-### 接口URL: /exchange/config/controller/website/marketcontroller/getByWebId 
-### 是否验签: N
-### 请求参数: 无
+#### 接口类型: GET
+#### 接口URL: /exchange/config/controller/website/marketcontroller/getByWebId 
+#### 是否验签: N
+#### 请求参数: 无
 
-### 例:
+#### 例:
 
 > <https://www.bw.io/exchange/config/controller/website/marketcontroller/getByWebId>
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -263,19 +263,16 @@
 ```
 
 ### 接口描述: 获取币种列表
-### 接口类型: GET
-### 接口URL: /exchange/config/controller/website/currencycontroller/getCurrencyList
-### 是否验签: N
-### 请求参数: 无
+#### 接口类型: GET
+#### 接口URL: /exchange/config/controller/website/currencycontroller/getCurrencyList
+#### 是否验签: N
+#### 请求参数: 无
 
-### GET  获取币种列表
-
-
-### 例：
+#### 例：
 
 > <https://www.bw.io/exchange/config/controller/website/currencycontroller/getCurrencyList>
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -309,19 +306,19 @@
 ## 账户信息
 
 ### 接口描述: 获取所有资金信息
-### 接口类型: POST
-### 接口URL: /exchange/fund/controller/website/fundcontroller/findbypage
-### 是否验签: Y
-### 参数格式: json
+#### 接口类型: POST
+#### 接口URL: /exchange/fund/controller/website/fundcontroller/findbypage
+#### 是否验签: Y
+#### 参数格式: json
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | pageSize      |false          |int    |每页行数|||
 | pageNum    |false          |int    | 页码 |||
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -349,12 +346,12 @@
 ## 交易
 
 ### 接口描述: 下单
-### 接口类型: POST
-### 接口URL: /exchange/entrust/controller/website/EntrustController/addEntrust
-### 是否验签: Y
-### 参数格式: json
+#### 接口类型: POST
+#### 接口URL: /exchange/entrust/controller/website/EntrustController/addEntrust
+#### 是否验签: Y
+#### 参数格式: json
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -366,7 +363,7 @@
 
 > BW的下单接口为异步下单接口，是否下单成功，请调用订单状态查询接口进行最终的确认；
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -382,13 +379,13 @@
 ```
 
 ### 接口描述: 撤单
-### 接口类型: POST
-### 接口URL: /exchange/entrust/controller/website/EntrustController/cancelEntrust
-### 是否验签: Y
-### 参数格式: json
+#### 接口类型: POST
+#### 接口URL: /exchange/entrust/controller/website/EntrustController/cancelEntrust
+#### 是否验签: Y
+#### 参数格式: json
 
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -397,7 +394,7 @@
 
 > BW的撤单接口为异步接口，是否撤单成功，请调用订单状态查询接口进行最终的确认；
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -411,24 +408,24 @@
 ```
 
 ### 接口描述: 查询订单详情
-### 接口类型: GET
-### 接口URL: /exchange/entrust/controller/website/EntrustController/getEntrustById
-### 是否验签: Y
-### 参数格式: key=value
+#### 接口类型: GET
+#### 接口URL: /exchange/entrust/controller/website/EntrustController/getEntrustById
+#### 是否验签: Y
+#### 参数格式: key=value
 
-### 例:
+#### 例:
 ```
 https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E6581108027628212224&marketId=318
 ```
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | marketId    |true          |string    |市场id |||
 | entrustId    |true          |string    |订单id |||
 
-### 响应数据:
+#### 响应数据:
 
 ```
       
@@ -458,18 +455,18 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntru
 
 
 ### 接口描述: 查询当前未成交订单
-### 接口类型: GET
-### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage
-### 是否验签: Y
-### 参数格式: key=value
+#### 接口类型: GET
+#### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage
+#### 是否验签: Y
+#### 参数格式: key=value
 
 
-### 例:
+#### 例:
 ```
 https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage?marketId=318&pageIndex=1&pageSize=10
 ```
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -477,7 +474,7 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 | pageSize      |true          |int    |每页条数|||
 | pageIndex      |true          |int    |页码|||
 
-### 响应数据:
+#### 响应数据:
 ```
 {
     "datas":{
@@ -493,7 +490,6 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
                 "type":1,                           //交易方向，0:卖出，1:买入，-1:取消
                 "entrustType":0,                    //委托类型，0:普通现价委托，1:杠杆委托
                 "status":0,                         //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
-                
                 "marketId":"318",                   //市场id
                 "createTime":1569058424861,         //创建时间
                 "availabelAmount":"14.05"           //未成交数量
@@ -513,17 +509,17 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 ```
 
 ### 接口描述: 旧版-查询当前未成交订单
-### 接口类型: GET
-### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache
-### 是否验签: Y
-### 参数格式: key=value
+#### 接口类型: GET
+#### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache
+#### 是否验签: Y
+#### 参数格式: key=value
 
-### 例:
+#### 例:
 ```
 https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache?marketId=318
 ```
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -562,17 +558,17 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 ```
 
 ### 接口描述: 查询历史委托委托
-### 接口类型: GET
-### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustList
-### 是否验签: Y
-### 参数格式: json
+#### 接口类型: GET
+#### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustList
+#### 是否验签: Y
+#### 参数格式: json
 
-### 例:
+#### 例:
 ```
 https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustList?marketId=318
 ```
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -584,7 +580,7 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 | startDateTime    |false          |timestamp    |委托下单的结束时间，13位时间戳 |||
 | endDateTime    |false          |timestamp    |委托下单的结束时间，13位时间戳 |||
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -625,18 +621,18 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 ## 充提币
 
 ### 接口描述: 查询充币地址
-### 接口类型: GET
-### 接口URL: /exchange/fund/controller/website/fundcontroller/getPayinAddress
-### 是否验签: Y
-### 参数格式: json
+#### 接口类型: GET
+#### 接口URL: /exchange/fund/controller/website/fundcontroller/getPayinAddress
+#### 是否验签: Y
+#### 参数格式: json
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | currencyTypeName    |true          |string    |币种名称 |||
 
-### 响应数据:
+#### 响应数据:
 
 ```
 memo 格式，如：EOS
@@ -671,12 +667,12 @@ memo 格式，如：EOS
 ```
 
 ### 接口描述: 查询充币记录
-### 接口类型: GET
-### 接口URL: /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord
-### 是否验签: Y
-### 参数格式: json
+#### 接口类型: GET
+#### 接口URL: /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord
+#### 是否验签: Y
+#### 参数格式: json
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -685,7 +681,7 @@ memo 格式，如：EOS
 | pageNum    |true          |string    |页码|||
 | pageSize    |true          |string    |每页条数 |||
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -717,17 +713,17 @@ memo 格式，如：EOS
 ```
 
 ### 接口描述: 查询提币记录
-### 接口类型: GET
-### 接口URL: /exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord
-### 是否验签: Y
-### 参数格式: key=value
+#### 接口类型: GET
+#### 接口URL: /exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord
+#### 是否验签: Y
+#### 参数格式: key=value
 
-### 例:
+#### 例:
 ```
 https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord?currencyId=7&pageIndex=1&pageSize=2&tab=all
 ```
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -736,7 +732,7 @@ https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getpayo
 | pageIndex    |true          |string    |页码|||
 | pageSize    |true          |string    |每页条数 |||
 
-### 响应数据:
+#### 响应数据:
 
 ```
 {
@@ -768,19 +764,19 @@ https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getpayo
 ```
 
 ### 接口描述: 查询提币记录
-### 接口类型: GET
-### 接口URL: /exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress
-### 是否验签: Y
-### 参数格式: key=value
+#### 接口类型: GET
+#### 接口URL: /exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress
+#### 是否验签: Y
+#### 参数格式: key=value
 
-### GET  查询提币地址
+#### GET  查询提币地址
 
-### 例:
+#### 例:
 ```
 https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress?currencyId=7&pageIndex=1&pageSize=2
 ```
 
-### 请求参数:
+#### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|

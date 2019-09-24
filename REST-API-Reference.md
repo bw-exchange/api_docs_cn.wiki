@@ -162,7 +162,7 @@
         [
             "T",          //数据类型，成交数据
             "281",        //市场id
-            "1569303302", // 时间戳
+            "1569303302", //时间戳
             "BTC_USDT",   //交易对
             "ask",        //交易方向，ask:卖，bid:买
             "9745.08",    //价格
@@ -289,8 +289,8 @@
             "isMining": "0",             //是否挖矿，0:否，1:是，
             "drawFee":"0.00100000",      //提币手续费
             "onceDrawLimit":120,         //单次最大提币额
-            "dailyDrawLimit":300,        //一天最大提币额
-            "createTime": 1567995134910, // 创建时间
+            "dailyDrawLimit":300,        //单日最大提币额
+            "createTime": 1567995134910, //创建时间
         },
 // more currency data here
     ],
@@ -799,7 +799,7 @@ https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getpayo
                 "amount":"10.000000000000000000",           // 提币数量
                 "state":1,                                  // 状态，1:正常，-1:删除
                 "verifyStatus":1,                           // 审核状态，0:待审核，1:审核通过，-1:审核不通过 
-                "createTime":1556276903656,                 //提币时间 
+                "createTime":1556276903656,                 // 提币时间 
                 "actuallyAmount":"9.500000000000000000"     // 实际到账数量
             }
         ]

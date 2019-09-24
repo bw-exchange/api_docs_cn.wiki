@@ -1,13 +1,13 @@
 ## 1. 访问地址 
 > wss://kline.bw.io/websocket
 ## 2.订阅说明
-* 支持订阅的数据为: KLine, Market Depth, Trade, Ticker
+* 支持订阅的数据: KLine, Market Depth, Trade, Ticker
 * 推送机制为第一次全量数据，之后增量推送新数据。
 * #### 参数结构:
 ```
 {
-   "dataType":"1_ENTRUST_ADD_EOS_QTUM", 
-   "dataSize":1,
+   "dataType":"281_ENTRUST_ADD_BTC_USDT", 
+   "dataSize":50,
    "action":"ADD"
 }
 ```

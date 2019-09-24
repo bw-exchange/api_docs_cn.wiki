@@ -19,7 +19,7 @@
 |交易|查询订单详情|GET|Y|key=value|[/exchange/entrust/controller/website/EntrustController/getEntrustById](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get---exchangeentrustcontrollerwebsiteentrustcontrollergetentrustbyid-%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98%E5%A7%94%E6%89%98)|
 |交易|查询当前未成交订单|GET|Y|key=value|[/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get--exchangeentrustcontrollerwebsiteentrustcontrollergetuserentrustrecordfromcachewithpage-%E6%8C%89marketid-%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)|
 |交易|旧版-查询当前未成交订单（up to 20）|GET|Y|key=value|[/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get--exchangeentrustcontrollerwebsiteentrustcontrollergetuserentrustrecordfromcache-%E6%97%A7%E7%89%88-%E6%8C%89marketid-%E6%9F%A5%E8%AF%A2%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)|
-|交易|查询历史委托委托（只查已成交和已取消的记录）|GET|Y|json|[/exchange/entrust/controller/website/EntrustController/getUserEntrustList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get--exchangeentrustcontrollerwebsiteentrustcontrollergetuserentrustlist-%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98%E5%A7%94%E6%89%98)|
+|交易|查询历史委托委托|GET|Y|json|[/exchange/entrust/controller/website/EntrustController/getUserEntrustList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get--exchangeentrustcontrollerwebsiteentrustcontrollergetuserentrustlist-%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98%E5%A7%94%E6%89%98)|
 |充提币|获取充币地址|POST|Y|json|[/exchange/fund/controller/website/fundcontroller/getPayinAddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#post-exchangefundcontrollerwebsitefundcontrollergetpayinaddress-%E6%9F%A5%E8%AF%A2%E5%85%85%E5%B8%81%E8%AE%B0%E5%BD%95)|
 |充提币|查询充币记录|POST|Y|json|[exchange/fund/controller/website/fundcontroller/getPayinCoinRecord](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#post-exchangefundcontrollerwebsitefundcontrollergetpayincoinrecord-%E6%9F%A5%E8%AF%A2%E5%85%85%E5%B8%81%E8%AE%B0%E5%BD%95)|
 |充提币|查询提币地址|GET|Y|key=value|[/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#get-exchangefundcontrollerwebsitefundwebsitecontrollergetwithdrawaddress-%E6%9F%A5%E8%AF%A2%E6%8F%90%E5%B8%81%E5%9C%B0%E5%9D%80)|
@@ -65,7 +65,7 @@
 
 ### 例:
 
-> [https://www.bw.io/api/data/v1/klines?marketId=281&type=1M](https://www.bw.io/api/data/v1/klines?marketId=281&type=1M?_blank)
+> <https://www.bw.io/api/data/v1/klines?marketId=281&type=1M>
 
 ### 响应数据:
 
@@ -111,9 +111,7 @@
 | marketName    |false          |string |市场名，和市场id传一个即可|||
 
 ### 例:
-```
-https://www.bw.io/api/data/v1/ticker?marketId=281
-```
+> <https://www.bw.io/api/data/v1/ticker?marketId=281>
 
 ### 响应数据:
 
@@ -154,9 +152,7 @@ https://www.bw.io/api/data/v1/ticker?marketId=281
 | dataSize       |false          |int    |数据量，最多为20||0<=dataSize<=20|
 
 ### 例:
-```
-https://www.bw.io/api/data/v1/trades?marketId=281&dataSize=2
-```
+> <https://www.bw.io/api/data/v1/trades?marketId=281&dataSize=2>
 
 ### 响应数据:
 
@@ -196,9 +192,7 @@ https://www.bw.io/api/data/v1/trades?marketId=281&dataSize=2
 | dataSize       |false          |int    |数据条数，最多为50||0<=dataSize<=50|
 
 ### 例:
-```
-https://www.bw.io/api/data/v1/entrusts?marketId=281&dataSize=2
-```
+> <https://www.bw.io/api/data/v1/entrusts?marketId=281&dataSize=2>
 
 ### 响应数据:
 ```
@@ -237,9 +231,8 @@ https://www.bw.io/api/data/v1/entrusts?marketId=281&dataSize=2
 ### 请求参数: 无
 
 ### 例:
-```
-https://www.bw.io/exchange/config/controller/website/marketcontroller/getByWebId
-```
+
+> <https://www.bw.io/exchange/config/controller/website/marketcontroller/getByWebId>
 
 ### 响应数据:
 
@@ -279,9 +272,8 @@ https://www.bw.io/exchange/config/controller/website/marketcontroller/getByWebId
 
 
 ### 例：
-```
-https://www.bw.io/exchange/config/controller/website/currencycontroller/getCurrencyList
-```
+
+> <https://www.bw.io/exchange/config/controller/website/currencycontroller/getCurrencyList>
 
 ### 响应数据:
 
@@ -316,23 +308,20 @@ https://www.bw.io/exchange/config/controller/website/currencycontroller/getCurre
 
 ## 账户信息
 
+### 接口描述: 获取所有资金信息
+### 接口类型: POST
+### 接口URL: /exchange/fund/controller/website/fundcontroller/findbypage
+### 是否验签: Y
+### 参数格式: json
 
-### POST /exchange/fund/controller/website/fundcontroller/findbypage 获取用户所有资金信息
-
-
-例：
-```
-https://www.bw.io/exchange/fund/controller/website/fundcontroller/findbypage
-```
-
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | pageSize      |false          |int    |每页行数|||
 | pageNum    |false          |int    | 页码 |||
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
@@ -341,19 +330,9 @@ response 结构解析：
         "pageSize":99,
         "list":[
             {
-                "depositAmount":"0",
-                "amount":"0.000090000000000000",  // 当前币种可用数量
-                "accountType":0,
-                "depositAddress":"1Atxn1snU7kdPYUskdsTQ14tsZxNdLbwtq",
-                "userId":"7m5eLPzwC2q",  // 用户id
-                "currencyTypeId":2,  // 币种id
-                "fundId":"F6527108784954171392",
-                "freeze":"0.009900000000000000",  // 当前币种冻结数量
-                "modifyTime":"2019-04-25 17:20:08.263325",
-                "webId":"102",
-                "createTime":"2019-04-25 17:20:02.647572",
-                "withdrawalAmount":"0",
-                "withdrawalQuota":"0"
+                "amount":"0.000090000000000000", // 当前币种可用数量
+                "currencyTypeId":2,              // 币种id
+                "freeze":"0.009900000000000000", // 当前币种冻结数量
             },
 // more balance data here
         ],
@@ -369,16 +348,13 @@ response 结构解析：
 
 ## 交易
 
+### 接口描述: 下单
+### 接口类型: POST
+### 接口URL: /exchange/entrust/controller/website/EntrustController/addEntrust
+### 是否验签: Y
+### 参数格式: json
 
-### POST /exchange/entrust/controller/website/EntrustController/addEntrust 下单
-
-
-例：
-```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/addEntrust
-```
-
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -388,9 +364,9 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/addEntru
 | marketId    |true          |string    |市场id |||
 | price    |true          |int    | 下单价格 |||
 
-> bw.com 的下单接口为异步下单接口，是否下单成功，请调用订单状态查询接口进行最终的确认；
+> BW的下单接口为异步下单接口，是否下单成功，请调用订单状态查询接口进行最终的确认；
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
@@ -405,25 +381,23 @@ response 结构解析：
 }
 ```
 
+### 接口描述: 撤单
+### 接口类型: POST
+### 接口URL: /exchange/entrust/controller/website/EntrustController/cancelEntrust
+### 是否验签: Y
+### 参数格式: json
 
-### POST  /exchange/entrust/controller/website/EntrustController/cancelEntrust 撤单
 
-
-例：
-```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/cancelEntrust
-```
-
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | entrustId      |true          |int    |订单id|||
 | marketId    |true          |string    |市场id |||
 
-> bw.com 的撤单接口为异步接口，是否撤单成功，请调用订单状态查询接口进行最终的确认；
+> BW的撤单接口为异步接口，是否撤单成功，请调用订单状态查询接口进行最终的确认；
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
@@ -436,61 +410,43 @@ response 结构解析：
 }
 ```
 
-### GET  /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage 按marketid 查询未成交订单
+### 接口描述: 查询订单详情
+### 接口类型: GET
+### 接口URL: /exchange/entrust/controller/website/EntrustController/getEntrustById
+### 是否验签: Y
+### 参数格式: key=value
 
-
-例：
+### 例:
 ```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage?marketId=318&pageIndex=1&pageSize=10
+https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E6581108027628212224&marketId=318
 ```
 
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | marketId    |true          |string    |市场id |||
-| pageSize      |true          |int    |每页条数|||
-| pageIndex      |true          |int    |页码|||
+| entrustId    |true          |string    |订单id |||
 
-
-response 结构解析：
+### 响应数据:
 
 ```
+      
 {
     "datas":{
-        "entrustList":[
-            {
-                "entrustId":"E6581108027628212224",  // 订单id
-                "sequeueId":6581108027628212000,
-                "webId":"102",
-                "customerOrderId":null,
-                "userId":"7m5eLPzwC2q",
-                "price":"1450",   // 下单价格
-                "rangeType":0,  // 区间类型，0:现价委托，1:区间委托
-                "rangeHighPrice":null,
-                "rangeLowPrice":null,
-                "amount":"14.05",  // 下单数量
-                "totalMoney":"20372.50",  // 总金额
-                "completeAmount":"0",  // 已成交数量
-                "completeTotalMoney":"0",  // 已成交金额
-                "dealTimes":0,  // 交易处理次数
-                "type":1,  // 交易方向，0:卖出，1:买入，-1:取消
-                "entrustType":0,  // 委托类型，0:普通现价委托，1:杠杆委托
-                "status":0,  // 订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
-                "freezeId":"Z6581108013560913920",
-                "marketId":"318",  // 订单marketId
-                "createTime":1569058424861,
-                "originalWebId":"102",
-                "originalMarketId":"318",   
-                "hedgingId":null,
-                "tempDealTimes":0,
-                "availabelAmount":"14.05"  // 未成交数量
-            }
-        ],
-        "totalRow":1, // 总行数
-        "pageNum":1,  // 页码
-        "pageSize":10,  // 每页条数
-        "totalPage":1  // 总页数
+        "entrustId":"E6581108027628212224", //订单id
+        "price":"1450",                     //价格
+        "rangeType":0,                      //区间类型 0:现价委托，1:区间委托
+        "amount":"14.05",                   //下单数量
+        "totalMoney":"20372.50",            //下单总金额
+        "completeAmount":"0",               //已成交数量
+        "completeTotalMoney":"0",           //成交总金额
+        "type":1,                           //交易方向，0:卖出，1:买入，-1:取消
+        "entrustType":0,                    //委托类型，0:普通现价委托，1:杠杆委托
+        "status":0,                         //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交 
+        "marketId":"318",                   //市场id
+        "createTime":1569058424861,         //创建时间
+       "availabelAmount":"14.05"            //未成交数量
     },
     "resMsg":{
         "message":"success !",
@@ -501,15 +457,73 @@ response 结构解析：
 ```
 
 
-### GET  /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache 旧版-按marketid 查询未成交订单
+### 接口描述: 查询当前未成交订单
+### 接口类型: GET
+### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage
+### 是否验签: Y
+### 参数格式: key=value
 
 
-例：
+### 例:
+```
+https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage?marketId=318&pageIndex=1&pageSize=10
+```
+
+### 请求参数:
+
+|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
+|---------------|---------------|-------|-------|-------|-------|
+| marketId    |true          |string    |市场id |||
+| pageSize      |true          |int    |每页条数|||
+| pageIndex      |true          |int    |页码|||
+
+### 响应数据:
+```
+{
+    "datas":{
+        "entrustList":[
+            {
+                "entrustId":"E6581108027628212224", //订单id
+                "price":"1450",                     //下单价格
+                "rangeType":0,                      //区间类型，0:现价委托，1:区间委托
+                "amount":"14.05",                   //下单数量
+                "totalMoney":"20372.50",            //总金额
+                "completeAmount":"0",               //已成交数量
+                "completeTotalMoney":"0",           //已成交金额
+                "type":1,                           //交易方向，0:卖出，1:买入，-1:取消
+                "entrustType":0,                    //委托类型，0:普通现价委托，1:杠杆委托
+                "status":0,                         //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
+                
+                "marketId":"318",                   //市场id
+                "createTime":1569058424861,         //创建时间
+                "availabelAmount":"14.05"           //未成交数量
+            }
+        ],
+        "totalRow":1,                               //总行数
+        "pageNum":1,                                //页码
+        "pageSize":10,                              //每页条数
+        "totalPage":1                               //总页数
+    },
+    "resMsg":{
+        "message":"success !",
+        "method":null,
+        "code":"1"
+    }
+}
+```
+
+### 接口描述: 旧版-查询当前未成交订单
+### 接口类型: GET
+### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache
+### 是否验签: Y
+### 参数格式: key=value
+
+### 例:
 ```
 https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache?marketId=318
 ```
 
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -517,37 +531,26 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 
 >此接口只返回状态（status）为挂单中、部分成交的订单，无分页，最多只能获取到20条
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
     "datas":[
         {
-            "entrustId":"E6581108027628212224",   // 订单id
-            "sequeueId":6581108027628212000,
-            "webId":"102",
-            "customerOrderId":null,
-            "userId":"7m5eLPzwC2q",   
-            "price":"1450",   //价格
-            "rangeType":0,    // 区间类型 0:现价委托，1:区间委托
-            "rangeHighPrice":null, 
-            "rangeLowPrice":null,
-            "amount":"14.05",  // 数量
-            "totalMoney":"20372.50",   // 总金额
-            "completeAmount":"0",   // 已成交数量
-            "completeTotalMoney":"0",   // 已成交金额
-            "dealTimes":0,
-            "type":1,  // 交易方向，0:卖出，1:买入，-1:取消
-            "entrustType":0,  // 委托类型，0:普通现价委托，1:杠杆委托
-            "status":0,  // 订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
-            "freezeId":"Z6581108013560913920",
-            "marketId":"318",  // 市场id
-            "createTime":1569058424861,
-            "originalWebId":"102",
-            "originalMarketId":"318",
-            "hedgingId":null,
-            "tempDealTimes":0,
-            "availabelAmount":"14.05"  // 未成交数量
+            "entrustId":"E6581108027628212224", //订单id
+            "price":"1450",                     //下单价格
+            "rangeType":0,                      //区间类型，0:现价委托，1:区间委托
+            "amount":"14.05",                   //下单数量
+            "totalMoney":"20372.50",            //总金额
+            "completeAmount":"0",               //已成交数量
+            "completeTotalMoney":"0",           //已成交金额
+            "type":1,                           //交易方向，0:卖出，1:买入，-1:取消
+            "entrustType":0,                    //委托类型，0:普通现价委托，1:杠杆委托
+            "status":0,                         //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
+                
+            "marketId":"318",                   //市场id
+            "createTime":1569058424861,         //创建时间
+            "availabelAmount":"14.05"           //未成交数量
         }
     ],
     "resMsg":{
@@ -558,16 +561,18 @@ response 结构解析：
 }
 ```
 
+### 接口描述: 查询历史委托委托
+### 接口类型: GET
+### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustList
+### 是否验签: Y
+### 参数格式: json
 
-
-### GET  /exchange/entrust/controller/website/EntrustController/getUserEntrustList 分页查询历史委托委托
-
-例：
+### 例:
 ```
 https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustList?marketId=318
 ```
 
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -578,9 +583,8 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 | status    |false          |int    |订单状态 ||-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交|
 | startDateTime    |false          |timestamp    |委托下单的结束时间，13位时间戳 |||
 | endDateTime    |false          |timestamp    |委托下单的结束时间，13位时间戳 |||
->此接口只返回状态（status）为挂单中、部分成交的订单，无分页，最多只能获取到20条
 
-response 结构解析：
+### 响应数据:
 
 ```
 {
@@ -591,47 +595,19 @@ response 结构解析：
         "totalRow":40,
         "entrustList":[
             {
-                "amount":"14.050000000000000000", // 下单数量
-                "rangeType":0,   // 区间类型 0:现价委托，1:区间委托
-                "rangeLowPrice":null,
-                "customerOrderId":null,
-                "rangeHighPrice":null,
-                "totalMoney":"20372.500000000000000000",  //总金额
-                "entrustId":"E6581108027628212224",  // 订单id
-                "type":1,  // 交易方向，0:卖出，1:买入，-1:取消
-                "userId":"7m5eLPzwC2q",
-                "freezeId":"Z6581108013560913920",
-                "completeAmount":"0",  // 已成交数量
-                "marketId":"318",   // 市场id
-                "dealTimes":0,
-                "webId":"102",
-                "createTime":1569058424861,
-                "price":"1450.000000000",  // 价格
-                "completeTotalMoney":"0",  //  已成交金额
-                "entrustType":0,  // 委托类型，0:普通现价委托，1:杠杆委托
-                "status":0   // 订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
+                "amount":"14.050000000000000000",       //下单数量
+                "rangeType":0,                          //区间类型 0:现价委托，1:区间委托
+                "totalMoney":"20372.500000000000000000",//总金额
+                "entrustId":"E6581108027628212224",     //订单id
+                "type":1,                               //交易方向，0:卖出，1:买入，-1:取消
+                "completeAmount":"0",                   //已成交数量
+                "marketId":"318",                       //市场id
+                "createTime":1569058424861,             //创建时间
+                "price":"1450.000000000",               //价格
+                "completeTotalMoney":"0",               //已成交金额
+                "entrustType":0,                        //委托类型，0:普通现价委托，1:杠杆委托
+                "status":0                              //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消，2:已成交，3:部分成交  
             },
-            {
-                "amount":"14.340000000000000000",
-                "rangeType":0,
-                "rangeLowPrice":null,
-                "customerOrderId":null,
-                "rangeHighPrice":null,
-                "totalMoney":"20372.838000000000000000",
-                "entrustId":"E6581061607885918208",
-                "type":1,
-                "userId":"7m5eLPzwC2q",
-                "freezeId":"Z6581061593856368640",
-                "completeAmount":"0",
-                "marketId":"318",
-                "dealTimes":0,
-                "webId":"102",
-                "createTime":1569047357532,
-                "price":"1420.700000000",
-                "completeTotalMoney":"0",  
-                "entrustType":0,  
-                "status":1   
-            }
 //more data item here
         ]
     },
@@ -644,88 +620,32 @@ response 结构解析：
 ```
 
 
-### GET   /exchange/entrust/controller/website/EntrustController/getEntrustById 分页查询历史委托委托
-
-例：
-```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E6581108027628212224&marketId=318
-```
-
-请求参数:
-
-|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
-|---------------|---------------|-------|-------|-------|-------|
-| marketId    |true          |string    |市场id |||
-| entrustId    |true          |string    |订单id |||
-
-response 结构解析：
-
-```
-      
-{
-    "datas":{
-        "entrustId":"E6581108027628212224",  // 订单id
-        "sequeueId":6581108027628212000,
-        "webId":"102",
-        "customerOrderId":null,
-        "userId":"7m5eLPzwC2q",
-        "price":"1450",  //价格
-        "rangeType":0,   // 区间类型 0:现价委托，1:区间委托
-        "rangeHighPrice":null,
-        "rangeLowPrice":null,
-        "amount":"14.05",  // 下单数量
-        "totalMoney":"20372.50",   // 下单总金额
-        "completeAmount":"0",   //已成交数量
-        "completeTotalMoney":"0",   // 成交总金额
-        "dealTimes":0,
-        "type":1,   // 交易方向，0:卖出，1:买入，-1:取消
-        "entrustType":0,   // 委托类型，0:普通现价委托，1:杠杆委托
-        "status":0,  // 订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
-        "freezeId":"Z6581108013560913920",
-        "marketId":"318",   // 市场id
-        "createTime":1569058424861,
-        "originalWebId":"102",
-        "originalMarketId":"318",
-        "hedgingId":null,
-        "tempDealTimes":0,
-        "availabelAmount":"14.05"  // 未成交数量
-    },
-    "resMsg":{
-        "message":"success !",
-        "method":null,
-        "code":"1"
-    }
-}
-```
 
 
 ## 充提币
 
+### 接口描述: 查询充币地址
+### 接口类型: GET
+### 接口URL: /exchange/fund/controller/website/fundcontroller/getPayinAddress
+### 是否验签: Y
+### 参数格式: json
 
-
-### POST /exchange/fund/controller/website/fundcontroller/getPayinAddress 查询充币记录
-
-例：
-```
-https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinAddress
-```
-
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
 | currencyTypeName    |true          |string    |币种名称 |||
 
-response 结构解析：
+### 响应数据:
 
 ```
 memo 格式，如：EOS
 {
     "datas":{
-        "isMemo":true,   // 是否为memo 格式，false：否，true ：是
+        "isMemo":true,                                // 是否为memo 格式，false：否，true ：是
         "address":"bweosdeposit_787928102918558272",  // 充币地址
-        "memo":"787928102918558272",  // 币种memo
-        "account":"bweosdeposit"  // 币种账户
+        "memo":"787928102918558272",                  // 币种memo
+        "account":"bweosdeposit"                      // 币种账户
     },
     "resMsg":{
         "message":"success !",
@@ -739,7 +659,7 @@ memo 格式，如：EOS
 
 {
     "datas":{
-        "isMemo":false,  // 是否为memo 格式，false：否，true ：是
+        "isMemo":false,                                 // 是否为memo 格式，false：否，true ：是
         "address":"1Atxn1snU7kdPYUskdsTQ14tsZxNdLbwtq"  // 充币地址
     },
     "resMsg":{
@@ -750,15 +670,13 @@ memo 格式，如：EOS
 }
 ```
 
+### 接口描述: 查询充币记录
+### 接口类型: GET
+### 接口URL: /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord
+### 是否验签: Y
+### 参数格式: json
 
-### POST /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord 查询充币记录
-
-例：
-```
-https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinCoinRecord
-```
-
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -767,8 +685,7 @@ https://www.bw.io/exchange/fund/controller/website/fundcontroller/getPayinCoinRe
 | pageNum    |true          |string    |页码|||
 | pageSize    |true          |string    |每页条数 |||
 
-
-response 结构解析：
+### 响应数据:
 
 ```
 {
@@ -779,21 +696,14 @@ response 结构解析：
         "pageNum":1,
         "list":[
             {
-                "depositId":"D6574268549744189441",  // 充币id
-                "amount":"54.753589700000000000",  // 充币数量
-                "txId":"INNER_SYSTEM_TRANSFER_1198941",  // 交易id
-                "confirmTimes":0,  // 确认数
+                "depositId":"D6574268549744189441",                  // 充币id
+                "amount":"54.753589700000000000",                    // 充币数量
+                "txId":"INNER_SYSTEM_TRANSFER_1198941",              // 交易id
+                "confirmTimes":0,                                    // 确认数
                 "depositAddress":"bweosdeposit_787928102918558272",  // 充币地址
-                "depositTime":null,
-                "createTime":"2019-09-02 20:36:08.0",  // 充币时间
-                "status":1,  // 充币状态， 0:未到账，1:已到账
-                "type":4,  
-                "syncId":"1198941",
-                "tableName":null,
-                "orderNo":null,
-                "webId":null,
-                "userId":"7m5eLPzwC2q",  // 用户id
-                "currencyTypeId":7  // 币种id
+                "createTime":"2019-09-02 20:36:08.0",                // 充币时间
+                "status":1,                                          // 充币状态， 0:未到账，1:已到账
+                "currencyTypeId":7                                   // 币种id
             },
 // more data here
         ]
@@ -806,15 +716,18 @@ response 结构解析：
 }
 ```
 
+### 接口描述: 查询提币记录
+### 接口类型: GET
+### 接口URL: /exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord
+### 是否验签: Y
+### 参数格式: key=value
 
-### GET /exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord 查询提币记录
-
-例：
+### 例:
 ```
 https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord?currencyId=7&pageIndex=1&pageSize=2&tab=all
 ```
 
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -823,8 +736,7 @@ https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getpayo
 | pageIndex    |true          |string    |页码|||
 | pageSize    |true          |string    |每页条数 |||
 
-
-response 结构解析：
+### 响应数据:
 
 ```
 {
@@ -835,24 +747,15 @@ response 结构解析：
         "pageNum":1,
         "list":[
             {
-                "withdrawalId":"W6527498439872634880",  // 提币id
-                "fees":"0.500000000000000000",  // 提币手续费
-                "withdrawalAddress":"okbtothemoon_941657",  // 提币地址
-                "userApplyWithdrawId":"7mC0kZjN7qK",  // 提币记录id
-                "userId":"7m5eLPzwC2q",  // 用户id
-                "currencyId":"7",  // 币种id
-                "amount":"10.000000000000000000",  // 提币数量
-                "state":1,  // 状态，1:正常，-1:删除
-                "verifyStatus":1,  // 审核状态，0:待审核，1:审核通过，-1:审核不通过
-                "verifyTime":1556276956142,  // 审核时间
-                "verifyUid":"7fN6zYH8GvY",  // 审核人id
-                "verifyRemark":"Audit Approve!",  // 审核意见
-                "createTime":1556276903656,   //提币时间
-                "modifyTime":1556276956142,  //修改id
-                "modifyUid":"7fN6zYH8GvY",  修改改id
-                "remark":"Audit Approve!",  // 备注
-                "userName":"18680392604",  // 用户名
-                "actuallyAmount":"9.500000000000000000"  // 实际到账数量
+                "withdrawalId":"W6527498439872634880",      // 提币id
+                "fees":"0.500000000000000000",              // 提币手续费
+                "withdrawalAddress":"okbtothemoon_941657",  // 提币地址 
+                "currencyId":"7",                           // 币种id
+                "amount":"10.000000000000000000",           // 提币数量
+                "state":1,                                  // 状态，1:正常，-1:删除
+                "verifyStatus":1,                           // 审核状态，0:待审核，1:审核通过，-1:审核不通过 
+                "createTime":1556276903656,                 //提币时间 
+                "actuallyAmount":"9.500000000000000000"     // 实际到账数量
             }
         ]
     },
@@ -864,14 +767,20 @@ response 结构解析：
 }
 ```
 
-### GET /exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress 查询提币地址
+### 接口描述: 查询提币记录
+### 接口类型: GET
+### 接口URL: /exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress
+### 是否验签: Y
+### 参数格式: key=value
 
-例：
+### GET  查询提币地址
+
+### 例:
 ```
 https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress?currencyId=7&pageIndex=1&pageSize=2
 ```
 
-请求参数:
+### 请求参数:
 
 |参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
 |---------------|---------------|-------|-------|-------|-------|
@@ -879,8 +788,7 @@ https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getwith
 | pageIndex    |true          |string    |页码|||
 | pageSize    |true          |string    |每页条数 |||
 
-
-response 结构解析：
+### 响应数据:
 
 ```
 {
@@ -891,17 +799,13 @@ response 结构解析：
         "pageNum":1,
         "list":[
             {
-                "userFundAddressId":"7mC0iQHunbs",  // 地址id
-                "userId":"7m5eLPzwC2q",  // 用户id
-                "currencyId":"7",  // 币种id
-                "type":1,  // 地址类型：1:提币地址，2:充币地址
-                "address":"okbtothemoon_941657", //  提币目标地址
-                "userName":"13780392604",  // 用户名
-                "status":"1",  // 状态，1:正常，-1:删除
-                "createTime":1556276874509,  // 提币时间
-                "modifyTime":0,
-                "remark":"okex_eos",  //地址备注
-                "currencyName":"eos"  //提币币种
+                "currencyId":"7",                // 币种id
+                "type":1,                        // 地址类型：1:提币地址，2:充币地址
+                "address":"okbtothemoon_941657", // 提币目标地址
+                "status":"1",                    // 状态，1:正常，-1:删除
+                "createTime":1556276874509,      // 创建时间
+                "remark":"okex_eos",             // 地址备注
+                "currencyName":"eos"             // 提币币种
             }
         ]
     },

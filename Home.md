@@ -1,8 +1,8 @@
-## 发明者量化(FMZ.COM) 是中国最大的数字货币量化交易平台。 它支持 Javascript/Python/C++/麦语言/可视化 五种编程语言, 平台策略完全支持 BW.IO 的所有币种, 可以快速上手量化交易。
+#### 发明者量化([FMZ.COM](www.fmz.com)) 是中国最大的数字货币量化交易平台。 它支持 Javascript/Python/C++/麦语言/可视化 五种编程语言, 平台策略完全支持[币网](www.bw.io)的所有币种, 可以快速上手量化交易。
 
 目前关于apikey申请和修改，请在“个人中心 - API设置”页面进行相关操作。
 
-支持所有 **Bw.com** 中的交易对
+支持所有 **币网** 中的交易对
 
 常见问题请参考[**FAQ**](https://github.com/bw-exchange/api_docs_cn/issues)
 

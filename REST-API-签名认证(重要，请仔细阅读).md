@@ -97,11 +97,18 @@ payload = 7eESLc0xXXXXeESLXXX69J1533179478000{"marketId":"318","price":1025,"amo
 ```
 Sign=md5(payload)
 ```
-4. 将 Apiid, Timestamp, Sign 设置到Https请求的Headers中，如下
+4. 发起请求
+* 设置请求头header: 如下
 ```
 headers = {
      'Apiid': 7eESLc0xXXXXeESLXXX69J,
      'Timestamp': 1533179478000,
      'Sign': Sign
 };
+```
+* 请求
+```
+//以下是伪代码
+url = https://www.bw.com/exchange/entrust/controller/website/EntrustController/addEntrust
+httpObject.request('url': url, 'method': 'POST', 'body': content, 'headers': headers);
 ```

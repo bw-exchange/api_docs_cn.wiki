@@ -5,7 +5,8 @@ WebSocket协议是基于TCP的一种新的网络协议。它实现了客户端�
 以上 WebSocket 协议带来的优点使得其十分适用于数字货币行情和交易这种实时性强的接口。
 
 ### 1.访问地址 
-* wss://kline.bw.io/websocket
+* 中国大陆用户:wss://kline.bw.io/websocket
+* 非中国大陆用户请使用:wss://kline.bw.com/websocket
 ### 2.订阅说明
 * 支持订阅的数据: KLine, Market Depth, Trade, Ticker
 * 推送机制为第一次全量数据，之后增量推送新数据。

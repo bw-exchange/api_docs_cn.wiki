@@ -18,7 +18,7 @@ API 请求在通过 internet 传输的过程中极有可能被篡改，为了确
 * 签名(**Sign**): 签名计算得出的值，用于确保签名有效和未被篡改。
 
 ### 签名步骤：
-#### 例:
+#### GET请求示例:
 
 * 接口描述: 获取订单详情
 * 接口URL: /exchange/entrust/controller/website/EntrustController/getEntrustById
@@ -30,61 +30,74 @@ Params= {
    entrustId:E658098948790XXX4336
 }
 ```
-* 时间戳: 1533179478000
+* Timestamp: 1533179478000
 * Apiid: 7eESLc0xXXXXeESLXXX69J
 * SecretKey: 87ceba599b6d39a39deb01cf71eacXXXXX12354XX
 
-#### 步骤1---参数处理:
- * 依据接口类型区分:  
-    **GET 请求**:  
-       &ensp;&ensp;1.请求参数**依据字母顺序排序** :
+#### 步骤:
+1. 按照ASCII码的顺序对参数名进行排序,得到结果如下：
 ```
-{ entrustId: E658098948790XXX4336, marketId: 318}
+Params = { entrustId: E658098948790XXX4336, marketId: 318}
 ```
 
-   &ensp;&ensp;&ensp;&ensp;&ensp;2.请求参数**依据key+value形式进行拼接**, 得到**用于签名部分的参数格式**,如下:  
+2. 将排序后的Params**依据key+value形式进行拼接**, 得到**用于参数的签名原文**,如下:  
 ```
-entrustIdE658098948790XXX4336marketId318
+content = entrustIdE658098948790XXX4336marketId318
 ```
-
-   &ensp;&ensp;&ensp;&ensp;&ensp;3.请求参数连接到url尾部:  
+3. 获取完整的签名原文，格式**Apiid+Timestamp+content+SecretKey** 如下：
 ```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E658098948790XXX4336&marketId=318
+payload = 7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX
 ```
-
-   &ensp;&ensp;&ensp;&ensp;**POST 请求**:  
-   &ensp;&ensp;&ensp;&ensp;&ensp;1.请求参数**转换成json格式**, 得到**用于签名部分的参数格式**,如下:  
+4. 将payload进行**Md5加密签名**, 得到签名结果, 如下:
 ```
-'{ entrustId: E658098948790XXX4336, marketId: 318}'
+Sign=md5(payload)
 ```
-#### 步骤2---签名内容拼接:
- * 依据格式:**Apiid+Timestamp+步骤1的处理结果+SecretKey**,得到处理结果,如下:
-```
-7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX
-```
-#### 步骤3---Md5签名:
- * 用Md5对步骤2的处理结果进行加密签名,得到处理结果,如下:
-```
-md5(7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX)
-```
-
-#### 步骤3---设置Sign:
- * 把步骤3的处理结果赋值给Sign,得到结果,如下:
-```
-Sign=md5(7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX)
-```
-#### 步骤4---设置请求的headers:
-
+5. 将 Apiid, Timestamp, Sign 设置到Https请求的Headers中，如下
 ```
 headers = {
      'Apiid': 7eESLc0xXXXXeESLXXX69J,
      'Timestamp': 1533179478000,
-     'Sign': md5(7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX),
+     'Sign': Sign
 };
 ```
-
-#### 步骤5---得到最终的请求:
+6. 将排序后的Params, url编码后添加到请求地址:  
 ```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E658098948790XXX4336&marketId=318
+https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E658098948790XXX4336&marketId=318
 ```
 
+#### POST请求示例:
+* 接口描述: 获取订单详情
+* 接口URL: /exchange/entrust/controller/website/EntrustController/getEntrustById
+* 接口类型: GET
+* 接口参数
+```
+Params= {
+   marketId:318,
+   entrustId:E658098948790XXX4336
+}
+```
+* Timestamp: 1533179478000
+* Apiid: 7eESLc0xXXXXeESLXXX69J
+* SecretKey: 87ceba599b6d39a39deb01cf71eacXXXXX12354XX
+
+#### 步骤:
+1. 将Params 参数对象,转换为**json字符串格式**,得到**用于签名的参数的签名原文**, 如下：
+```
+content = '{ entrustId: E658098948790XXX4336, marketId: 318}'
+```
+2. 获取完整的签名原文，格式**Apiid+Timestamp+content+SecretKey** 如下：
+```
+payload = 7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX
+```
+3. 将payload进行**Md5加密签名**, 得到签名结果, 如下:
+```
+Sign=md5(payload)
+```
+5. 将 Apiid, Timestamp, Sign 设置到Https请求的Headers中，如下
+```
+headers = {
+     'Apiid': 7eESLc0xXXXXeESLXXX69J,
+     'Timestamp': 1533179478000,
+     'Sign': Sign
+};
+```

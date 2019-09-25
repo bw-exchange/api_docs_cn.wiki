@@ -309,7 +309,6 @@
 #### 接口类型: POST
 #### 接口URL: /exchange/fund/controller/website/fundcontroller/findbypage
 #### 是否验签: Y
-#### 参数格式: json
 
 #### 请求参数:
 
@@ -349,7 +348,6 @@
 #### 接口类型: POST
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/addEntrust
 #### 是否验签: Y
-#### 参数格式: json
 
 #### 请求参数:
 
@@ -382,7 +380,6 @@
 #### 接口类型: POST
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/cancelEntrust
 #### 是否验签: Y
-#### 参数格式: json
 
 
 #### 请求参数:
@@ -411,7 +408,6 @@
 #### 接口类型: GET
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/getEntrustById
 #### 是否验签: Y
-#### 参数格式: key=value
 
 #### 例:
 ```
@@ -458,7 +454,6 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntru
 #### 接口类型: GET
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage
 #### 是否验签: Y
-#### 参数格式: key=value
 
 
 #### 例:
@@ -512,7 +507,6 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 #### 接口类型: GET
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache
 #### 是否验签: Y
-#### 参数格式: key=value
 
 #### 例:
 ```
@@ -561,7 +555,6 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 #### 接口类型: GET
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustList
 #### 是否验签: Y
-#### 参数格式: json
 
 #### 例:
 ```

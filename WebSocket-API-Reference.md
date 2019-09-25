@@ -56,7 +56,7 @@
         "false",     //是否转换数据
         "262139.72"  //成交额
     ],
-//more kline data here
+    //more kline data here...
 ]
 ```
 
@@ -133,21 +133,23 @@
         "BTC_USDT",           //交易对
         "1569313206",         //时间戳
         {
-            "asks":[          //卖盘
+            "asks":           //卖盘
+            [          
                 [
                     "12658.4",//价格
                     "0.1086"  //数量
                 ],
-//more asks data here
+                //more asks data here...
             ]
         },
         {
-            "bids":[          //买盘
+            "bids":           //买盘
+            [
                 [
                     "9734.25",//价格
                     "0.0026"  //数量
                 ],
-//more bids data here
+                //more bids data here...
             ]
         }
     ]
@@ -224,7 +226,7 @@
         "9735.95",   //价格
         "0.0008"     //数量
     ],
- ......// more Trade Detail data here
+    // more Trade Detail data here...
 ]
 
 ```

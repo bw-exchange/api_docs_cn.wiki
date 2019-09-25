@@ -617,7 +617,6 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 #### 接口类型: GET
 #### 接口URL: /exchange/fund/controller/website/fundcontroller/getPayinAddress
 #### 是否验签: Y
-#### 参数格式: json
 
 #### 请求参数:
 
@@ -663,7 +662,6 @@ memo 格式，如：EOS
 #### 接口类型: GET
 #### 接口URL: /exchange/fund/controller/website/fundcontroller/getPayinCoinRecord
 #### 是否验签: Y
-#### 参数格式: json
 
 #### 请求参数:
 
@@ -709,7 +707,6 @@ memo 格式，如：EOS
 #### 接口类型: GET
 #### 接口URL: /exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress
 #### 是否验签: Y
-#### 参数格式: key=value
 
 #### 例:
 ```
@@ -758,7 +755,6 @@ https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getwith
 #### 接口类型: GET
 #### 接口URL: /exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord
 #### 是否验签: Y
-#### 参数格式: key=value
 
 #### 例:
 ```

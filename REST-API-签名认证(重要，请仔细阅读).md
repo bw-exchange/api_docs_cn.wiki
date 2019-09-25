@@ -37,23 +37,23 @@ Params= {
 #### 步骤1---参数处理:
  * 依据接口类型区分:  
     **GET 请求**:  
-       1.请求参数**依据字母顺序排序** :
+       &ensp;&ensp;1.请求参数**依据字母顺序排序** :
 ```
 { entrustId: E658098948790XXX4336, marketId: 318}
 ```
 
-   &ensp;&ensp;&ensp;2.请求参数**依据key+value形式进行拼接**, 得到**用于签名部分的参数格式**,如下:  
+   &ensp;&ensp;&ensp;&ensp;&ensp;2.请求参数**依据key+value形式进行拼接**, 得到**用于签名部分的参数格式**,如下:  
 ```
 entrustIdE658098948790XXX4336marketId318
 ```
 
-   &ensp;&ensp;&ensp;3.请求参数连接到url尾部:  
+   &ensp;&ensp;&ensp;&ensp;&ensp;3.请求参数连接到url尾部:  
 ```
 https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E658098948790XXX4336&marketId=318
 ```
 
-   **POST 请求**:  
-   &ensp;&ensp;&ensp;1.请求参数**转换成json格式**, 得到**用于签名部分的参数格式**,如下:  
+   &ensp;&ensp;&ensp;&ensp;**POST 请求**:  
+   &ensp;&ensp;&ensp;&ensp;&ensp;1.请求参数**转换成json格式**, 得到**用于签名部分的参数格式**,如下:  
 ```
 '{ entrustId: E658098948790XXX4336, marketId: 318}'
 ```

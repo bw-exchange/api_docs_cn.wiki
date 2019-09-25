@@ -96,7 +96,7 @@ payload = 7eESLc0xXXXXeESLXXX69J1533179478000{"marketId":"318","price":1025,"amo
 ```
 Sign=md5(payload)
 ```
-5. 将 Apiid, Timestamp, Sign 设置到Https请求的Headers中，如下
+4. 将 Apiid, Timestamp, Sign 设置到Https请求的Headers中，如下
 ```
 headers = {
      'Apiid': 7eESLc0xXXXXeESLXXX69J,

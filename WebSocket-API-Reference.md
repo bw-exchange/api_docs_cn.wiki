@@ -82,14 +82,14 @@
 
 
 
-## 订阅 Market Depth 数据 $marketId_ENTRUST_ADD_$klineType_$symbol
+## 订阅 Market Depth 数据 $marketId_ENTRUST_ADD_$symbol
 
 
 成功建立和 WebSocket API 的连接之后，向 Server 发送如下格式的数据来订阅数据：
 
 ```
 {
-   "dataType":"$marketId_ENTRUST_ADD_$klineType_$symbol", 
+   "dataType":"$marketId_ENTRUST_ADD_$symbol", 
    "dataSize":"data size for you need"
    "action":"ADD"
 }

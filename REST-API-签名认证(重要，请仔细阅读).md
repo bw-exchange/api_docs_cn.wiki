@@ -66,14 +66,17 @@ https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntr
 ```
 
 #### POST请求示例:
-* 接口描述: 获取订单详情
-* 接口URL: /exchange/entrust/controller/website/EntrustController/getEntrustById
-* 接口类型: GET
+* 接口描述: 下单
+* 接口URL: /exchange/entrust/controller/website/EntrustController/addEntrust
+* 接口类型: POST
 * 接口参数
 ```
 Params= {
-   marketId:318,
-   entrustId:E658098948790XXX4336
+    "marketId":"318",
+    "price":1025,
+    "amount":10,
+    "rangeType":0,
+    "type":1
 }
 ```
 * Timestamp: 1533179478000
@@ -83,11 +86,11 @@ Params= {
 #### 步骤:
 1. 将Params 参数对象,转换为**json字符串格式**,得到**用于签名的参数的签名原文**, 如下：
 ```
-content = '{ entrustId: E658098948790XXX4336, marketId: 318}'
+content = '{"marketId":"318","price":1025,"amount":10,"rangeType":0,"type":1}'
 ```
 2. 获取完整的签名原文，格式**Apiid+Timestamp+content+SecretKey** 如下：
 ```
-payload = 7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX
+payload = 7eESLc0xXXXXeESLXXX69J1533179478000{"marketId":"318","price":1025,"amount":10,"rangeType":0,"type":1}87ceba599b6d39a39deb01cf71eacXXXXX12354XX
 ```
 3. 将payload进行**Md5加密签名**, 得到签名结果, 如下:
 ```

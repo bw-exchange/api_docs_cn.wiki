@@ -60,7 +60,7 @@ headers = {
      'Sign': Sign
 };
 ```
-6. 将排序后的Params, url编码后添加到请求地址:  
+6. 将Params, url编码后添加到请求地址:  
 ```
 https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E658098948790XXX4336&marketId=318
 ```

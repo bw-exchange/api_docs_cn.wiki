@@ -86,7 +86,7 @@
             "1M",         //K线类型，1分钟：1M
             "50458.35"    //成交额
         ],
-// more kline data here
+        // more kline data here...
     ],
     "resMsg": {
         "code": "1",
@@ -168,7 +168,7 @@
             "9745.08",    //价格
             "0.0026"      //数量
         ],
-// more trade detail data here
+        // more trade detail data here...
     ],
     "resMsg": {
         "code": "1",
@@ -210,7 +210,7 @@
                 "9734.33", //价格
                 "0.0133"   //数量
             ],
-           //more market depth data here
+            //more market depth data here...
         ],
         "timestamp":"1569303520"  //时间戳
     },
@@ -252,7 +252,7 @@
             "defaultFee":"0.00100000", //默认费率
             "isMining":0               //是否挖矿，0:否，1:是
         },
-//more market data here
+        //more market data here...
     ],
     "resMsg": {
         "message": "success !",
@@ -292,7 +292,7 @@
             "dailyDrawLimit":300,        //单日最大提币额
             "createTime": 1567995134910, //创建时间
         },
-// more currency data here
+        // more currency data here...
     ],
     "resMsg": {
         "message": "success !",
@@ -331,7 +331,7 @@
                 "currencyTypeId":2,              // 币种id
                 "freeze":"0.009900000000000000", // 当前币种冻结数量
             },
-// more balance data here
+            // more balance data here...
         ],
         "pageNum":1
     },
@@ -604,7 +604,7 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
                 "entrustType":0,                        //委托类型，0:普通现价委托，1:杠杆委托
                 "status":0                              //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消，2:已成交，3:部分成交  
             },
-//more data item here
+            //more data item here...
         ]
     },
     "resMsg":{
@@ -701,7 +701,7 @@ memo 格式，如：EOS
                 "status":1,                                          // 充币状态， 0:未到账，1:已到账
                 "currencyTypeId":7                                   // 币种id
             },
-// more data here
+            // more data here...
         ]
     },
     "resMsg":{

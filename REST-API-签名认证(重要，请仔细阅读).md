@@ -10,7 +10,7 @@ API 请求在通过 internet 传输的过程中极有可能被篡改，为了确
 
 一个合法的请求由以下几部分组成：
 
-* 方法请求地址 : 即访问服务器地址 www.bw.com，比如:https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntrustById
+* 方法请求地址 : 即访问服务器地址:www.bw.com，比如:https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntrustById
 * API 访问密钥（**Apiid**) : 您申请的 API Key 中的 Access Key。
 * 签名方法（SignatureMethod）:用户计算签名的基于MD5。
 * 时间戳（**Timestamp**): 您发出请求的时间 (UTC 时区) (UTC 时区) (UTC 时区) 。如：1569392170954。在查询请求中包含此值有助于防止第三方截取您的请求。

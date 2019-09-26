@@ -41,7 +41,7 @@ params= {
 params = { entrustId: E658098948790XXX4336, marketId: 318}
 ```
 
-2. 将排序后的Params**依据key+value形式进行拼接**, 得到**用于参数的签名原文**,如下:  
+2. 将排序后的params**依据key+value形式进行拼接**, 得到**用于参数的签名原文**,如下:  
 ```
 content = entrustIdE658098948790XXX4336marketId318
 ```

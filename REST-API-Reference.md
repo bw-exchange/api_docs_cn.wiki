@@ -341,7 +341,6 @@
 }
 ```
 
-
 ## 交易
 
 ### 接口描述: 下单
@@ -411,7 +410,7 @@
 
 #### 例:
 ```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E6581108027628212224&marketId=318
+https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E6581108027628212224&marketId=318
 ```
 
 #### 请求参数:
@@ -458,7 +457,7 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getEntru
 
 #### 例:
 ```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage?marketId=318&pageIndex=1&pageSize=10
+https://www.bw.com/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage?marketId=318&pageIndex=1&pageSize=10
 ```
 
 #### 请求参数:
@@ -503,54 +502,6 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 }
 ```
 
-### 接口描述: 旧版-查询当前未成交订单
-#### 接口类型: GET
-#### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache
-#### 是否验签: Y
-
-#### 例:
-```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCache?marketId=318
-```
-
-#### 请求参数:
-
-|参数名称	|是否必须	|类型	|描述	|默认值	|取值范围|
-|---------------|---------------|-------|-------|-------|-------|
-| marketId    |true          |string    |市场id |||
-
->此接口只返回状态（status）为挂单中、部分成交的订单，无分页，最多只能获取到20条
-
-### 响应数据:
-
-```
-{
-    "datas":[
-        {
-            "entrustId":"E6581108027628212224", //订单id
-            "price":"1450",                     //下单价格
-            "rangeType":0,                      //区间类型，0:现价委托，1:区间委托
-            "amount":"14.05",                   //下单数量
-            "totalMoney":"20372.50",            //总金额
-            "completeAmount":"0",               //已成交数量
-            "completeTotalMoney":"0",           //已成交金额
-            "type":1,                           //交易方向，0:卖出，1:买入，-1:取消
-            "entrustType":0,                    //委托类型，0:普通现价委托，1:杠杆委托
-            "status":0,                         //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
-                
-            "marketId":"318",                   //市场id
-            "createTime":1569058424861,         //创建时间
-            "availabelAmount":"14.05"           //未成交数量
-        }
-    ],
-    "resMsg":{
-        "message":"success !",
-        "method":null,
-        "code":"1"
-    }
-}
-```
-
 ### 接口描述: 查询历史委托委托
 #### 接口类型: GET
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustList
@@ -558,7 +509,7 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
 
 #### 例:
 ```
-https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserEntrustList?marketId=318
+https://www.bw.com/exchange/entrust/controller/website/EntrustController/getUserEntrustList?marketId=318
 ```
 
 #### 请求参数:
@@ -607,9 +558,6 @@ https://www.bw.io/exchange/entrust/controller/website/EntrustController/getUserE
     }
 }
 ```
-
-
-
 
 ## 充提币
 
@@ -710,7 +658,7 @@ memo 格式，如：EOS
 
 #### 例:
 ```
-https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress?currencyId=7&pageIndex=1&pageSize=2
+https://www.bw.com/exchange/fund/controller/website/fundwebsitecontroller/getwithdrawaddress?currencyId=7&pageIndex=1&pageSize=2
 ```
 
 #### 请求参数:
@@ -758,7 +706,7 @@ https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getwith
 
 #### 例:
 ```
-https://www.bw.io/exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord?currencyId=7&pageIndex=1&pageSize=2&tab=all
+https://www.bw.com/exchange/fund/controller/website/fundwebsitecontroller/getpayoutcoinrecord?currencyId=7&pageIndex=1&pageSize=2&tab=all
 ```
 
 #### 请求参数:

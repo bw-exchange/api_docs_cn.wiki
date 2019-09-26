@@ -26,7 +26,7 @@ API 请求在通过 internet 传输的过程中极有可能被篡改，为了确
 * 接口类型: GET
 * 接口参数
 ```
-params= {
+params = {
    marketId:318,
    entrustId:E658098948790XXX4336
 }
@@ -51,7 +51,7 @@ payload = 7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336market
 ```
 4. 将payload进行**Md5加密签名**, 得到签名结果, 如下:
 ```
-signature=md5(payload)
+signature = md5(payload)
 ```
 5.  发起请求
 * 设置请求头header: 如下
@@ -77,7 +77,7 @@ httpObject.request('url': url, 'method': 'GET', 'body': NULL, 'headers': headers
 * 接口类型: POST
 * 接口参数
 ```
-params= {
+params = {
     "marketId":"318",
     "price":1025,
     "amount":10,
@@ -100,7 +100,7 @@ payload = 7eESLc0xXXXXeESLXXX69J1533179478000{"marketId":"318","price":1025,"amo
 ```
 3. 将payload进行**Md5加密签名**, 得到签名结果, 如下:
 ```
-signature=md5(payload)
+signature = md5(payload)
 ```
 4. 发起请求
 * 设置请求头header: 如下

@@ -18,7 +18,7 @@ API 请求在通过 internet 传输的过程中极有可能被篡改，为了确
 * 签名(**Sign**): 签名计算得出的值，用于确保签名有效和未被篡改。
 
 ### 签名步骤：
-* [可以参考nodejsDemo 示例](https://github.com/bw-exchange/api_docs_cn/blob/master/nodejsDemo/restApiDemo.js)
+* [可参考nodejsDemo 示例](https://github.com/bw-exchange/api_docs_cn/blob/master/nodejsDemo/restApiDemo.js)
 #### GET请求示例:
 
 * 接口描述: 获取订单详情

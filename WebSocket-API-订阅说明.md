@@ -36,4 +36,4 @@ WebSocket协议是基于TCP的一种新的网络协议。它实现了客户端�
 * $klineType：K 线周期，可选值：1M, 5M, 15M, 30M, 1H, 1D
 * $symbol：交易对, 为marketId相对应的交易对名字，如BTC_USDT
 ### 技术支持
-* QQ技术讨论群: XXXXXXX（加群时请注明uid和编程语言），我们将尽力帮您答疑解惑。
+* 技术讨论群: [telegram](https://t.me/api_bw_com)（加群时请注明uid和编程语言），我们将尽力帮您答疑解惑。

@@ -195,7 +195,7 @@
 |symbol|true|string|交易对| |如:BTC_USDT,......|
 |dataSize|false|int|数据量大小||0<=dataSize<=50; 在为0，或者不传时，仅推送1条数据|
 
->全量数据买最多50条
+>全量数据最多50条
 
 
 

@@ -26,45 +26,50 @@ API 请求在通过 internet 传输的过程中极有可能被篡改，为了确
 * 接口类型: GET
 * 接口参数
 ```
-Params= {
+params= {
    marketId:318,
    entrustId:E658098948790XXX4336
 }
 ```
-* Timestamp: 1533179478000
-* Apiid: 7eESLc0xXXXXeESLXXX69J
-* SecretKey: 87ceba599b6d39a39deb01cf71eacXXXXX12354XX
+* timestamp: 1533179478000
+* apiId: 7eESLc0xXXXXeESLXXX69J
+* secretKey: 87ceba599b6d39a39deb01cf71eacXXXXX12354XX
 
 #### 步骤:
 1. 按照ASCII码的顺序对参数名进行排序,得到结果如下：
 ```
-Params = { entrustId: E658098948790XXX4336, marketId: 318}
+params = { entrustId: E658098948790XXX4336, marketId: 318}
 ```
 
 2. 将排序后的Params**依据key+value形式进行拼接**, 得到**用于参数的签名原文**,如下:  
 ```
 content = entrustIdE658098948790XXX4336marketId318
 ```
-3. 获取完整的签名原文，格式**Apiid+Timestamp+content+SecretKey** 如下：
+3. 获取完整的签名原文，格式**apiId+timestamp+content+secretKey** 如下：
 ```
 payload = 7eESLc0xXXXXeESLXXX69J1533179478000entrustIdE658098948790XXX4336marketId31887ceba599b6d39a39deb01cf71eacXXXXX12354XX
 ```
 4. 将payload进行**Md5加密签名**, 得到签名结果, 如下:
 ```
-Sign=md5(payload)
+signature=md5(payload)
 ```
-5. 将 Apiid, Timestamp, Sign 设置到Https请求的Headers中，如下
+5.  发起请求
+* 设置请求头header: 如下
 ```
 headers = {
-     'Apiid': 7eESLc0xXXXXeESLXXX69J,
-     'Timestamp': 1533179478000,
-     'Sign': Sign
+     'Apiid': 7eESLc0xXXXXeESLXXX69J, //apiId
+     'Timestamp': 1533179478000,      //timestamp
+     'Sign': signature
 };
 ```
-6. 将Params, url编码后添加到请求地址:  
+* 请求
 ```
-https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E658098948790XXX4336&marketId=318
+//以下是伪代码
+url = https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntrustById?entrustId=E658098948790XXX4336&marketId=318
+httpObject.request('url': url, 'method': 'GET', 'body': NULL, 'headers': headers);
 ```
+
+
 
 #### POST请求示例:
 * 接口描述: 下单
@@ -72,7 +77,7 @@ https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntr
 * 接口类型: POST
 * 接口参数
 ```
-Params= {
+params= {
     "marketId":"318",
     "price":1025,
     "amount":10,
@@ -80,16 +85,16 @@ Params= {
     "type":1
 }
 ```
-* Timestamp: 1533179478000
-* Apiid: 7eESLc0xXXXXeESLXXX69J
-* SecretKey: 87ceba599b6d39a39deb01cf71eacXXXXX12354XX
+* timestamp: 1533179478000
+* apiId: 7eESLc0xXXXXeESLXXX69J
+* secretKey: 87ceba599b6d39a39deb01cf71eacXXXXX12354XX
 
 #### 步骤:
 1. 将Params 参数对象,转换为**json字符串格式**,得到**用于签名的参数的签名原文**, 如下：
 ```
 content = '{"marketId":"318","price":1025,"amount":10,"rangeType":0,"type":1}'
 ```
-2. 获取完整的签名原文，格式**Apiid+Timestamp+content+SecretKey** 如下：
+2. 获取完整的签名原文，格式**apiId+timestamp+content+secretKey** 如下：
 ```
 payload = 7eESLc0xXXXXeESLXXX69J1533179478000{"marketId":"318","price":1025,"amount":10,"rangeType":0,"type":1}87ceba599b6d39a39deb01cf71eacXXXXX12354XX
 ```
@@ -101,8 +106,8 @@ Sign=md5(payload)
 * 设置请求头header: 如下
 ```
 headers = {
-     'Apiid': 7eESLc0xXXXXeESLXXX69J,
-     'Timestamp': 1533179478000,
+     'Apiid': 7eESLc0xXXXXeESLXXX69J,//apiId
+     'Timestamp': 1533179478000,     //timestamp
      'Sign': Sign
 };
 ```

@@ -13,7 +13,7 @@ API 请求在通过 internet 传输的过程中极有可能被篡改，为了确
 * 方法请求地址 : 即访问服务器地址:www.bw.com，比如:https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntrustById
 * API 访问密钥（**Apiid**) : 您申请的 API Key 中的 Access Key。
 * 签名方法（SignatureMethod）:用户计算签名的基于MD5。
-* 时间戳（**Timestamp**): 您发出请求的时间 (UTC 时区) (UTC 时区) (UTC 时区) ,长度为13位的毫秒值。如：1569392170954。在查询请求中包含此值有助于防止第三方截取您的请求。
+* 时间戳（**Timestamp**): 您发出请求的时间 (HKT 时区),长度为13位的**毫秒**级的时间戳。如：1569392170954。在查询请求中包含此值有助于防止第三方截取您的请求。
 * 必选和可选参数(**Params**): 每个方法都有一组用于定义 API 调用的必需参数和可选参数。可以在每个方法的说明中查看这些参数及其含义。 请一定注意：每个方法自带的参数都需要进行签名运算；
 * 签名(**Sign**): 签名计算得出的值，用于确保签名有效和未被篡改。
 

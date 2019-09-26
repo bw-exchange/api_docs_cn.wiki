@@ -65,7 +65,7 @@
 
 #### 例:
 
-> <https://www.bw.io/api/data/v1/klines?marketId=281&type=1M>
+> <https://www.bw.com/api/data/v1/klines?marketId=281&type=1M>
 
 #### 响应数据:
 
@@ -111,7 +111,7 @@
 | marketName    |false          |string |市场名，和市场id传一个即可|||
 
 #### 例:
-> <https://www.bw.io/api/data/v1/ticker?marketId=281>
+> <https://www.bw.com/api/data/v1/ticker?marketId=281>
 
 #### 响应数据:
 
@@ -152,7 +152,7 @@
 | dataSize       |false          |int    |数据量，最多为20||0<=dataSize<=20|
 
 #### 例:
-> <https://www.bw.io/api/data/v1/trades?marketId=281&dataSize=2>
+> <https://www.bw.com/api/data/v1/trades?marketId=281&dataSize=2>
 
 #### 响应数据:
 
@@ -192,7 +192,7 @@
 | dataSize       |false          |int    |数据条数，最多为50||0<=dataSize<=50|
 
 #### 例:
-> <https://www.bw.io/api/data/v1/entrusts?marketId=281&dataSize=2>
+> <https://www.bw.com/api/data/v1/entrusts?marketId=281&dataSize=2>
 
 #### 响应数据:
 ```
@@ -232,7 +232,7 @@
 
 #### 例:
 
-> <https://www.bw.io/exchange/config/controller/website/marketcontroller/getByWebId>
+> <https://www.bw.com/exchange/config/controller/website/marketcontroller/getByWebId>
 
 #### 响应数据:
 
@@ -270,7 +270,7 @@
 
 #### 例：
 
-> <https://www.bw.io/exchange/config/controller/website/currencycontroller/getCurrencyList>
+> <https://www.bw.com/exchange/config/controller/website/currencycontroller/getCurrencyList>
 
 #### 响应数据:
 

@@ -90,7 +90,7 @@ params= {
 * secretKey: 87ceba599b6d39a39deb01cf71eacXXXXX12354XX
 
 #### 步骤:
-1. 将Params 参数对象,转换为**json字符串格式**,得到**用于签名的参数的签名原文**, 如下：
+1. 将params 参数对象,转换为**json字符串格式**,得到**用于签名的参数的签名原文**, 如下：
 ```
 content = '{"marketId":"318","price":1025,"amount":10,"rangeType":0,"type":1}'
 ```
@@ -100,7 +100,7 @@ payload = 7eESLc0xXXXXeESLXXX69J1533179478000{"marketId":"318","price":1025,"amo
 ```
 3. 将payload进行**Md5加密签名**, 得到签名结果, 如下:
 ```
-Sign=md5(payload)
+signature=md5(payload)
 ```
 4. 发起请求
 * 设置请求头header: 如下
@@ -108,12 +108,12 @@ Sign=md5(payload)
 headers = {
      'Apiid': 7eESLc0xXXXXeESLXXX69J,//apiId
      'Timestamp': 1533179478000,     //timestamp
-     'Sign': Sign
+     'Sign': signature
 };
 ```
 * 请求
 ```
-//以下是伪代码
+//以下是伪代码,
 url = https://www.bw.com/exchange/entrust/controller/website/EntrustController/addEntrust
 httpObject.request('url': url, 'method': 'POST', 'body': content, 'headers': headers);
 ```

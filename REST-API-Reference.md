@@ -434,7 +434,7 @@ https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntr
         "completeTotalMoney":"0",           //成交总金额
         "type":1,                           //交易方向，0:卖出，1:买入，-1:取消
         "entrustType":0,                    //委托类型，0:普通现价委托，1:杠杆委托
-        "status":0,                         //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交 
+        "status":0,                         //订单状态，-3:资金冻结异常，订单状态待确认，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交 
         "marketId":"318",                   //市场id
         "createTime":1569058424861,         //创建时间
        "availabelAmount":"14.05"            //未成交数量
@@ -482,7 +482,7 @@ https://www.bw.com/exchange/entrust/controller/website/EntrustController/getUser
                 "completeTotalMoney":"0",           //已成交金额
                 "type":1,                           //交易方向，0:卖出，1:买入，-1:取消
                 "entrustType":0,                    //委托类型，0:普通现价委托，1:杠杆委托
-                "status":0,                         //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
+                "status":0,                         //订单状态，-3:资金冻结异常，订单状态待确认，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消， 2:已成交，3:部分成交  
                 "marketId":"318",                   //市场id
                 "createTime":1569058424861,         //创建时间
                 "availabelAmount":"14.05"           //未成交数量
@@ -545,7 +545,7 @@ https://www.bw.com/exchange/entrust/controller/website/EntrustController/getUser
                 "price":"1450.000000000",               //价格
                 "completeTotalMoney":"0",               //已成交金额
                 "entrustType":0,                        //委托类型，0:普通现价委托，1:杠杆委托
-                "status":0                              //订单状态，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消，2:已成交，3:部分成交  
+                "status":0                              //订单状态，-3:资金冻结异常，订单状态待确认，-2:资金冻结失败，下单失败，-1:资金不足，下单失败，0:挂单中，1:已取消，2:已成交，3:部分成交  
             },
             //more data item here...
         ]

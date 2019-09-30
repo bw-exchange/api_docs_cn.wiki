@@ -3,21 +3,21 @@
 #### 签名规则，请详见[签名规则说明文档](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-%E7%AD%BE%E5%90%8D%E8%AE%A4%E8%AF%81(%E9%87%8D%E8%A6%81%EF%BC%8C%E8%AF%B7%E4%BB%94%E7%BB%86%E9%98%85%E8%AF%BB))
 
 
-### 接口列表
+### 接口前缀列表
 
 |接口类别	|前缀路径|
 |---------------|---------------|
 |交易品种信息|/exchange/config/controller/website|
-|市场行情|/api/data/v1|
 |资金-充提币|/exchange/fund/controller/website|
 |交易|/exchange/entrust/controller/website/EntrustController|
 
+### 接口前缀列表
 |接口类别	|描述	|类型|需要验签	|请求URL|
 |---------------|---------------|----|---|----------|
-|市场行情|KLine |GET|N|[/klines](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96k%E7%BA%BF%E6%95%B0%E6%8D%AE)|
-|市场行情|Ticker（单个symbol）|GET|N|[/tickers](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96%E5%B8%82%E5%9C%BA%E8%A1%8C%E6%83%85%E5%8D%95%E4%B8%AAsymbol)|
-|市场行情|Trade（单个symbol）|GET|N|[/trades](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9C%80%E6%96%B0%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95-%E5%8D%95%E4%B8%AAsymbol)|
-|市场行情|Market Depth（单个symbol）|GET|N|[/entrusts](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E5%B8%82%E5%9C%BA%E6%B7%B1%E5%BA%A6market-depth%E5%8D%95%E4%B8%AAsymbol)|
+|市场行情|KLine |GET|N|[/api/data/v1/klines](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96k%E7%BA%BF%E6%95%B0%E6%8D%AE)|
+|市场行情|Ticker(单个symbol)|GET|N|[/api/data/v1/tickers](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96%E5%B8%82%E5%9C%BA%E8%A1%8C%E6%83%85%E5%8D%95%E4%B8%AAsymbol)|
+|市场行情|Trade（单个symbol）|GET|N|[/api/data/v1/trades](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9C%80%E6%96%B0%E6%88%90%E4%BA%A4%E8%AE%B0%E5%BD%95-%E5%8D%95%E4%B8%AAsymbol)|
+|市场行情|Market Depth（单个symbol）|GET|N|[/api/data/v1/entrusts](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E5%B8%82%E5%9C%BA%E6%B7%B1%E5%BA%A6market-depth%E5%8D%95%E4%B8%AAsymbol)|
 |交易品种信息|获取市场列表|GET|N|[/marketcontroller/getByWebId](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96%E5%B8%82%E5%9C%BA%E5%88%97%E8%A1%A8)|
 |交易品种信息|获取币种列表|GET|N|[/currencycontroller/getCurrencyList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96%E5%B8%81%E7%A7%8D%E5%88%97%E8%A1%A8)|
 |账户信息|获取所有资金信息|POST|Y|[/fundcontroller/findbypage](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E8%B5%84%E9%87%91%E4%BF%A1%E6%81%AF)|

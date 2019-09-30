@@ -9,7 +9,7 @@
 |---------------|---------------|
 |交易品种信息|/exchange/config/controller/website|
 |资金-充提币|/exchange/fund/controller/website|
-|交易|/exchange/entrust/controller/website|
+|交易|/exchange/entrust/controller/website/EntrustController|
 
 |接口类别	|描述	|类型|需要验签	|请求URL|
 |---------------|---------------|----|---|----------|
@@ -20,11 +20,11 @@
 |交易品种信息|获取市场列表|GET|N|[/marketcontroller/getByWebId](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96%E5%B8%82%E5%9C%BA%E5%88%97%E8%A1%A8)|
 |交易品种信息|获取币种列表|GET|N|[/currencycontroller/getCurrencyList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96%E5%B8%81%E7%A7%8D%E5%88%97%E8%A1%A8)|
 |账户信息|获取所有资金信息|POST|Y|[/fundcontroller/findbypage](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E8%B5%84%E9%87%91%E4%BF%A1%E6%81%AF)|
-|交易|下单|POST|Y|[/EntrustController/addEntrust](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E4%B8%8B%E5%8D%95)|
-|交易|撤单|POST|Y|[/EntrustController/cancelEntrust](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%92%A4%E5%8D%95)|
-|交易|查询订单详情|GET|Y|[/EntrustController/getEntrustById](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E8%AE%A2%E5%8D%95%E8%AF%A6%E6%83%85)|
-|交易|查询当前未成交订单|GET|Y|[/EntrustController/getUserEntrustRecordFromCacheWithPage](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%BD%93%E5%89%8D%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)|
-|交易|查询历史委托委托|GET|Y|[/EntrustController/getUserEntrustList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98%E5%A7%94%E6%89%98)|
+|交易|下单|POST|Y|[/addEntrust](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E4%B8%8B%E5%8D%95)|
+|交易|撤单|POST|Y|[/cancelEntrust](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%92%A4%E5%8D%95)|
+|交易|查询订单详情|GET|Y|[/getEntrustById](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E8%AE%A2%E5%8D%95%E8%AF%A6%E6%83%85)|
+|交易|查询当前未成交订单|GET|Y|[/getUserEntrustRecordFromCacheWithPage](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%BD%93%E5%89%8D%E6%9C%AA%E6%88%90%E4%BA%A4%E8%AE%A2%E5%8D%95)|
+|交易|查询历史委托委托|GET|Y|[/getUserEntrustList](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%8E%86%E5%8F%B2%E5%A7%94%E6%89%98%E5%A7%94%E6%89%98)|
 |充提币|获取充币地址|POST|Y|[/fundcontroller/getPayinAddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%85%85%E5%B8%81%E5%9C%B0%E5%9D%80)|
 |充提币|查询充币记录|POST|Y|[/fundcontroller/getPayinCoinRecord](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E5%85%85%E5%B8%81%E8%AE%B0%E5%BD%95)|
 |充提币|查询提币地址|GET|Y|[/fundwebsitecontroller/getwithdrawaddress](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E6%9F%A5%E8%AF%A2%E6%8F%90%E5%B8%81%E5%9C%B0%E5%9D%80)|

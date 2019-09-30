@@ -8,8 +8,9 @@
 |接口类别	|前缀路径|
 |---------------|---------------|
 |交易品种信息|/exchange/config/controller/website|
-|资金-充提币|/exchange/fund/controller/website|
+|账户信息|/exchange/fund/controller/website|
 |交易|/exchange/entrust/controller/website/EntrustController|
+|充提币|/exchange/fund/controller/website|
 
 ### 接口列表
 |接口类别	|描述	|类型|需要验签	|请求URL|

@@ -11,7 +11,7 @@
 |资金-充提币|/exchange/fund/controller/website|
 |交易|/exchange/entrust/controller/website/EntrustController|
 
-### 接口前缀列表
+### 接口列表
 |接口类别	|描述	|类型|需要验签	|请求URL|
 |---------------|---------------|----|---|----------|
 |市场行情|KLine |GET|N|[/api/data/v1/klines](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E6%8F%8F%E8%BF%B0-%E8%8E%B7%E5%8F%96k%E7%BA%BF%E6%95%B0%E6%8D%AE)|

@@ -6,7 +6,7 @@ BW为用户提供了一套完备的API，可以帮用户快速接入BW交易系�
 * 中国大陆用户:https://www.bw.io/
 * 非中国大陆用户请使用:https://www.bw.com/
 
-#### 2.REST API 提供的功能
+#### 2.[REST API](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E5%88%97%E8%A1%A8) 提供的功能
 * 市场行情
 * 交易品种信息
 * 交易

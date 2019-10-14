@@ -6,12 +6,12 @@ BW为用户提供了一套完备的API，可以帮用户快速接入BW交易系�
 * 中国大陆用户:https://www.bw.io/
 * 非中国大陆用户请使用:https://www.bw.com/
 
-#### 2.[REST API](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E6%8E%A5%E5%8F%A3%E5%88%97%E8%A1%A8) 提供的功能
-* 市场行情
-* 交易品种信息
-* 交易
-* 账户信息
-* 充提币
+#### 2.REST API 提供的功能
+* [市场行情](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E5%B8%82%E5%9C%BA%E8%A1%8C%E6%83%85)
+* [交易品种信息](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E4%BA%A4%E6%98%93%E5%93%81%E7%A7%8D%E4%BF%A1%E6%81%AF)
+* [账户信息](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E8%B4%A6%E6%88%B7%E4%BF%A1%E6%81%AF)
+* [交易](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E4%BA%A4%E6%98%93)
+* [充提币](https://github.com/bw-exchange/api_docs_cn/wiki/REST-API-Reference#%E5%85%85%E6%8F%90%E5%B8%81)
 
 #### 3.注意事项:
 

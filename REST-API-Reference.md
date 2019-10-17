@@ -316,6 +316,7 @@
 #### 接口类型: POST
 #### 接口URL: /exchange/fund/controller/website/fundcontroller/findbypage
 #### 是否验签: Y
+#### 限速规则：1次/2s
 
 #### 请求参数:
 
@@ -354,6 +355,7 @@
 #### 接口类型: POST
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/addEntrust
 #### 是否验签: Y
+#### 限速规则：4次/2s
 
 #### 请求参数:
 
@@ -386,7 +388,7 @@
 #### 接口类型: POST
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/cancelEntrust
 #### 是否验签: Y
-
+#### 限速规则：4次/2s
 
 #### 请求参数:
 
@@ -414,6 +416,7 @@
 #### 接口类型: GET
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/getEntrustById
 #### 是否验签: Y
+#### 限速规则：6次/2s
 
 #### 例:
 ```
@@ -460,7 +463,7 @@ https://www.bw.com/exchange/entrust/controller/website/EntrustController/getEntr
 #### 接口类型: GET
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustRecordFromCacheWithPage
 #### 是否验签: Y
-
+#### 限速规则：4次/2s
 
 #### 例:
 ```
@@ -513,6 +516,7 @@ https://www.bw.com/exchange/entrust/controller/website/EntrustController/getUser
 #### 接口类型: GET
 #### 接口URL: /exchange/entrust/controller/website/EntrustController/getUserEntrustList
 #### 是否验签: Y
+#### 限速规则：4次/2s
 
 #### 例:
 ```

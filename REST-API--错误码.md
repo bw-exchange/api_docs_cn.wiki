@@ -52,3 +52,4 @@
 |6898	|多次校验API权限失败，请确认是否开启Api权限	|Failed to verify the API permission for multiple times. Please confirm whether to enable API permission!|
 |6900	|交易所现暂不对外开放api交易	|The exchange server temporarily not open to API trading!|
 |10012	|未知异常	|unknown error|
+|10001  |API频率限制    |API frequency limit|
